@@ -1,0 +1,11 @@
+lead_id,company,segment,region,source,status,owner,sla_due_utc,next_step,reason
+L01,ExampleCo Demo,mid-market,EMEA,demo request,ROUTED,Owner A (dummy),2026-12-16 18:30 UTC,"Owner contacts within 4h, log first touch",Territory rule: mid-market + EMEA
+L02,Sample Inc Demo,enterprise,AMER,demo request,ROUTED,Owner D (dummy),2026-12-16 16:30 UTC,"Owner contacts within 2h, log first touch",Territory rule: enterprise + AMER
+L03,ExistingCo Demo,smb,EMEA,webinar,ROUTED,Account owner E (dummy),2026-12-16 18:30 UTC,"Owner contacts within 4h, log first touch",Existing account match beats territory rule
+L04,NoRegion Demo,mid-market,(missing),pricing page,FAIL,,,"Hold in unrouted queue, enrich segment and region, then re-run","Missing segment or region, no owner can be assigned honestly"
+L05,ExampleCo Demo,mid-market,EMEA,demo request,FAIL,,,"Merge into first record, do not create a second task",Duplicate email already routed in this run
+L06,Personal Demo,enterprise,EMEA,demo request,FAIL,,,Ask for work email or enrich company domain before routing,"Personal email domain, company cannot be matched"
+L07,SmallCo Demo,smb,AMER,content download,ROUTED,Pooled queue (dummy),2026-12-17 14:30 UTC,"Owner contacts within 24h, log first touch",Territory rule: smb + AMER
+L08,NoSegment Demo,(missing),EMEA,demo request,FAIL,,,"Hold in unrouted queue, enrich segment and region, then re-run","Missing segment or region, no owner can be assigned honestly"
+L09,MidCo Demo,mid-market,AMER,partner referral,ROUTED,Owner B (dummy),2026-12-16 18:30 UTC,"Owner contacts within 4h, log first touch",Territory rule: mid-market + AMER
+L10,EntCo Demo,enterprise,EMEA,demo request,ROUTED,Owner C (dummy),2026-12-16 16:30 UTC,"Owner contacts within 2h, log first touch",Territory rule: enterprise + EMEA
