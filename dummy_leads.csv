@@ -1,11 +1,37 @@
-lead_id,name,company,domain,email,segment,region,source
-L01,Dummy One,ExampleCo Demo,exampleco.invalid,one@exampleco.invalid,mid-market,EMEA,demo request
-L02,Dummy Two,Sample Inc Demo,sample.invalid,two@sample.invalid,enterprise,AMER,demo request
-L03,Dummy Three,ExistingCo Demo,existingco.invalid,three@existingco.invalid,smb,EMEA,webinar
-L04,Dummy Four,NoRegion Demo,noregion.invalid,four@noregion.invalid,mid-market,,pricing page
-L05,Dummy Five,ExampleCo Demo,exampleco.invalid,one@exampleco.invalid,mid-market,EMEA,demo request
-L06,Dummy Six,Personal Demo,gmail.com,six@gmail.com,enterprise,EMEA,demo request
-L07,Dummy Seven,SmallCo Demo,smallco.invalid,seven@smallco.invalid,smb,AMER,content download
-L08,Dummy Eight,NoSegment Demo,nosegment.invalid,eight@nosegment.invalid,,EMEA,demo request
-L09,Dummy Nine,MidCo Demo,midco.invalid,nine@midco.invalid,mid-market,AMER,partner referral
-L10,Dummy Ten,EntCo Demo,entco.invalid,ten@entco.invalid,enterprise,EMEA,demo request
+lead_id,name,company,domain,email,segment,region,country,employee_count,source,submitted_at
+L01,Dummy 01,AlphaCo Demo,alphaco.invalid,dummy01@alphaco.invalid,enterprise,EMEA,DE,5000,demo request,2026-12-14T09:30:00Z
+L02,Dummy 02,BravoCo Demo,bravoco.invalid,dummy02@bravoco.invalid,enterprise,EMEA,GB,2500,pricing page,2026-12-14T11:00:00Z
+L03,Dummy 03,CharlieCo Demo,charlieco.invalid,dummy03@charlieco.invalid,enterprise,AMER,US,8000,demo request,2026-12-14T15:00:00Z
+L04,Dummy 04,DeltaCo Demo,deltaco.invalid,dummy04@deltaco.invalid,enterprise,AMER,US,3000,partner referral,2026-12-15T16:00:00Z
+L05,Dummy 05,EchoCo Demo,echoco.invalid,dummy05@echoco.invalid,enterprise,APAC,JP,4000,demo request,2026-12-15T01:00:00Z
+L06,Dummy 06,FoxtrotCo Demo,foxtrotco.invalid,dummy06@foxtrotco.invalid,enterprise,APAC,AU,1500,webinar,2026-12-16T02:00:00Z
+L07,Dummy 07,GolfCo Demo,golfco.invalid,dummy07@golfco.invalid,mid-market,EMEA,FR,400,demo request,2026-12-14T10:00:00Z
+L08,Dummy 08,HotelCo Demo,hotelco.invalid,dummy08@hotelco.invalid,mid-market,EMEA,DE,220,pricing page,2026-12-15T10:30:00Z
+L09,Dummy 09,IndiaCo Demo,indiaco.invalid,dummy09@indiaco.invalid,mid-market,AMER,US,600,demo request,2026-12-14T16:30:00Z
+L10,Dummy 10,JuliettCo Demo,juliettco.invalid,dummy10@juliettco.invalid,mid-market,AMER,CA,180,webinar,2026-12-15T18:00:00Z
+L11,Dummy 11,KiloCo Demo,kiloco.invalid,dummy11@kiloco.invalid,mid-market,APAC,SG,350,pricing page,2026-12-16T03:00:00Z
+L12,Dummy 12,LimaCo Demo,limaco.invalid,dummy12@limaco.invalid,mid-market,APAC,IN,90,content download,2026-12-16T04:00:00Z
+L13,Dummy 13,MikeCo Demo,mikeco.invalid,dummy13@mikeco.invalid,smb,EMEA,GB,25,content download,2026-12-14T12:00:00Z
+L14,Dummy 14,NovemberCo Demo,novemberco.invalid,dummy14@novemberco.invalid,smb,EMEA,ES,12,newsletter,2026-12-15T19:30:00Z
+L15,Dummy 15,OscarCo Demo,oscarco.invalid,dummy15@oscarco.invalid,smb,AMER,US,40,demo request,2026-12-14T17:00:00Z
+L16,Dummy 16,PapaCo Demo,papaco.invalid,dummy16@papaco.invalid,smb,AMER,US,18,content download,2026-12-15T20:00:00Z
+L17,Dummy 17,QuebecCo Demo,quebeco.invalid,dummy17@quebeco.invalid,smb,APAC,NZ,9,newsletter,2026-12-16T01:30:00Z
+L18,Dummy 18,RomeoCo Demo,romeoco.invalid,dummy18@romeoco.invalid,smb,APAC,AU,30,webinar,2026-12-17T05:00:00Z
+L19,Dummy 19,ExistingCo Demo,existingco.invalid,dummy19@existingco.invalid,smb,EMEA,GB,30,webinar,2026-12-16T10:00:00Z
+L20,Dummy 20,ExistingCo Demo,eu.existingco.invalid,dummy20@eu.existingco.invalid,enterprise,AMER,US,6000,demo request,2026-12-16T14:00:00Z
+L21,Dummy 21,AccountCo Demo,accountco.invalid,dummy21@accountco.invalid,mid-market,APAC,SG,700,pricing page,2026-12-17T03:30:00Z
+L22,Dummy 22,GolfCo Demo,golfco.invalid,dummy22@golfco.invalid,mid-market,EMEA,FR,400,partner referral,2026-12-17T11:00:00Z
+L23,Dummy 23,AlphaCo Demo,alphaco.invalid,dummy01@alphaco.invalid,enterprise,EMEA,DE,5000,demo request,2026-12-17T12:00:00Z
+L24,Dummy 24,Personal Demo,gmail.com,dummy24@gmail.com,enterprise,EMEA,GB,2000,demo request,2026-12-17T13:00:00Z
+L25,Dummy 25,Disposable Demo,mailinator.com,dummy25@mailinator.com,mid-market,AMER,US,300,demo request,2026-12-17T14:00:00Z
+L26,Dummy 26,Competitor Demo,competitor.invalid,dummy26@competitor.invalid,mid-market,EMEA,DE,300,pricing page,2026-12-17T15:00:00Z
+L27,Dummy 27,BrokenCo Demo,broken.invalid,dummy27.invalid-email,smb,EMEA,GB,20,content download,2026-12-17T16:00:00Z
+L28,Dummy 28,SierraCo Demo,sierraco.invalid,dummy28@sierraco.invalid,,EMEA,GB,25,content download,2026-12-17T09:00:00Z
+L29,Dummy 29,TangoCo Demo,tangoco.invalid,dummy29@tangoco.invalid,,AMER,US,500,pricing page,2026-12-17T17:00:00Z
+L30,Dummy 30,UniformCo Demo,uniformco.invalid,dummy30@uniformco.invalid,,APAC,JP,5000,demo request,2026-12-18T01:00:00Z
+L31,Dummy 31,VictorCo Demo,victorco.invalid,dummy31@victorco.invalid,mid-market,,DE,260,webinar,2026-12-17T10:30:00Z
+L32,Dummy 32,WhiskeyCo Demo,whiskeyco.invalid,dummy32@whiskeyco.invalid,enterprise,,US,3500,demo request,2026-12-17T18:30:00Z
+L33,Dummy 33,XrayCo Demo,xrayco.invalid,dummy33@xrayco.invalid,smb,,AU,15,newsletter,2026-12-18T02:00:00Z
+L34,Dummy 34,Unfillable Demo,unfillable.invalid,dummy34@unfillable.invalid,,,,,demo request,2026-12-18T10:00:00Z
+L35,Dummy 35,ZuluCo Demo,zuluco.invalid,dummy35@zuluco.invalid,mid-market,LATAM,BR,300,pricing page,2026-12-18T15:00:00Z
+L36,Dummy 36,WeekendCo Demo,weekendco.invalid,dummy36@weekendco.invalid,enterprise,EMEA,GB,2200,demo request,2026-12-19T10:00:00Z
