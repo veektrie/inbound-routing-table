@@ -1,0 +1,11 @@
+lead_id,name,company,domain,email,segment,region,source
+L01,Dummy One,ExampleCo Demo,exampleco.invalid,one@exampleco.invalid,mid-market,EMEA,demo request
+L02,Dummy Two,Sample Inc Demo,sample.invalid,two@sample.invalid,enterprise,AMER,demo request
+L03,Dummy Three,ExistingCo Demo,existingco.invalid,three@existingco.invalid,smb,EMEA,webinar
+L04,Dummy Four,NoRegion Demo,noregion.invalid,four@noregion.invalid,mid-market,,pricing page
+L05,Dummy Five,ExampleCo Demo,exampleco.invalid,one@exampleco.invalid,mid-market,EMEA,demo request
+L06,Dummy Six,Personal Demo,gmail.com,six@gmail.com,enterprise,EMEA,demo request
+L07,Dummy Seven,SmallCo Demo,smallco.invalid,seven@smallco.invalid,smb,AMER,content download
+L08,Dummy Eight,NoSegment Demo,nosegment.invalid,eight@nosegment.invalid,,EMEA,demo request
+L09,Dummy Nine,MidCo Demo,midco.invalid,nine@midco.invalid,mid-market,AMER,partner referral
+L10,Dummy Ten,EntCo Demo,entco.invalid,ten@entco.invalid,enterprise,EMEA,demo request
