@@ -1,0 +1,32 @@
+$ python3 router.py
+{
+  "leads": 10,
+  "routed": 6,
+  "failed": 4
+}
+L01 ROUTED Owner A (dummy) Territory rule: mid-market + EMEA
+L02 ROUTED Owner D (dummy) Territory rule: enterprise + AMER
+L03 ROUTED Account owner E (dummy) Existing account match beats territory rule
+L04 FAIL - Missing segment or region, no owner can be assigned honestly
+L05 FAIL - Duplicate email already routed in this run
+L06 FAIL - Personal email domain, company cannot be matched
+L07 ROUTED Pooled queue (dummy) Territory rule: smb + AMER
+L08 FAIL - Missing segment or region, no owner can be assigned honestly
+L09 ROUTED Owner B (dummy) Territory rule: mid-market + AMER
+L10 ROUTED Owner C (dummy) Territory rule: enterprise + EMEA
+
+$ python3 -m unittest discover -v
+test_counts (test_router.TestRouter.test_counts) ... ok
+test_duplicate_email_fails_closed (test_router.TestRouter.test_duplicate_email_fails_closed) ... ok
+test_existing_account_beats_territory (test_router.TestRouter.test_existing_account_beats_territory) ... ok
+test_missing_segment_or_region_fails_closed (test_router.TestRouter.test_missing_segment_or_region_fails_closed) ... ok
+test_personal_domain_fails_closed (test_router.TestRouter.test_personal_domain_fails_closed) ... ok
+test_sample_file_loads_ten_dummy_leads (test_router.TestRouter.test_sample_file_loads_ten_dummy_leads) ... ok
+test_smb_goes_to_pooled_queue_with_24h_sla (test_router.TestRouter.test_smb_goes_to_pooled_queue_with_24h_sla) ... ok
+test_territory_routing_and_sla (test_router.TestRouter.test_territory_routing_and_sla) ... ok
+test_unknown_territory_fails_closed_not_crash (test_router.TestRouter.test_unknown_territory_fails_closed_not_crash) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
