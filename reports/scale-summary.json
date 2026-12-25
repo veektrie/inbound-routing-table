@@ -1,0 +1,405 @@
+{
+  "synthetic_notice": "Synthetic data and stated assumptions only. Not client results, not market findings.",
+  "base": {
+    "seed": 42,
+    "count": 2400,
+    "policy": "weighted_fairness",
+    "summary": {
+      "leads": 2400,
+      "routed": 2098,
+      "failed": 302,
+      "existing_account": 130,
+      "account_cohesion": 143,
+      "repeat_intent": 19,
+      "overflow": 60,
+      "fallback": 198,
+      "manager_escalations": 24,
+      "suppression_fails": 120,
+      "review_fails": 76,
+      "duplicate_merges": 47,
+      "unrouted_fails": 59
+    },
+    "routed": 2098,
+    "sla_attainment_pct": 77.6,
+    "high_intent_sla_pct": 60.6,
+    "untouched_pct": 4.8,
+    "median_response_business_hours": 5.17,
+    "p90_response_business_hours": 21.78,
+    "median_response_wall_hours": 18.94,
+    "p90_response_wall_hours": 100.28,
+    "expected_meetings": 311.2,
+    "expected_meetings_no_seniority_uplift": 297.2,
+    "instant_touch_meetings": 368.0,
+    "load_share_gini": 0.025,
+    "senior_share_high_intent_pct": 35.5,
+    "manager_escalations": 24,
+    "overflow": 60,
+    "leakage": {
+      "lost_meetings_by_segment": {
+        "enterprise": 8.4,
+        "mid-market": 19.5,
+        "smb": 28.8
+      },
+      "low_usd": 300000,
+      "base_usd": 600000,
+      "high_usd": 1080000
+    },
+    "by_segment": {
+      "enterprise": {
+        "routed": 416,
+        "sla_attainment_pct": 73.3
+      },
+      "mid-market": {
+        "routed": 717,
+        "sla_attainment_pct": 79.9
+      },
+      "smb": {
+        "routed": 955,
+        "sla_attainment_pct": 77.8
+      }
+    },
+    "audit_entries": 39268
+  },
+  "policy_comparison": {
+    "weighted_fairness": {
+      "seeds": 10,
+      "metrics": {
+        "sla_attainment_pct": {
+          "mean": 77.66,
+          "min": 75.6,
+          "max": 79.3
+        },
+        "high_intent_sla_pct": {
+          "mean": 58.81,
+          "min": 56.1,
+          "max": 61.1
+        },
+        "median_response_business_hours": {
+          "mean": 5.2,
+          "min": 4.92,
+          "max": 6.0
+        },
+        "p90_response_wall_hours": {
+          "mean": 97.56,
+          "min": 94.27,
+          "max": 104.04
+        },
+        "expected_meetings": {
+          "mean": 305.86,
+          "min": 279.7,
+          "max": 323.3
+        },
+        "expected_meetings_no_seniority_uplift": {
+          "mean": 295.7,
+          "min": 271.5,
+          "max": 306.9
+        },
+        "load_share_gini": {
+          "mean": 0.02,
+          "min": 0.014,
+          "max": 0.028
+        },
+        "manager_escalations": {
+          "mean": 30.2,
+          "min": 13,
+          "max": 79
+        },
+        "overflow": {
+          "mean": 59.8,
+          "min": 47,
+          "max": 81
+        },
+        "senior_share_high_intent_pct": {
+          "mean": 31.22,
+          "min": 15.6,
+          "max": 41.7
+        },
+        "leakage_base_usd": {
+          "mean": 580000,
+          "min": 520000,
+          "max": 630000
+        }
+      }
+    },
+    "round_robin": {
+      "seeds": 10,
+      "metrics": {
+        "sla_attainment_pct": {
+          "mean": 77.63,
+          "min": 75.2,
+          "max": 79.9
+        },
+        "high_intent_sla_pct": {
+          "mean": 59.0,
+          "min": 55.4,
+          "max": 62.5
+        },
+        "median_response_business_hours": {
+          "mean": 5.23,
+          "min": 4.89,
+          "max": 5.95
+        },
+        "p90_response_wall_hours": {
+          "mean": 100.47,
+          "min": 94.4,
+          "max": 110.03
+        },
+        "expected_meetings": {
+          "mean": 303.03,
+          "min": 275.8,
+          "max": 320.9
+        },
+        "expected_meetings_no_seniority_uplift": {
+          "mean": 295.08,
+          "min": 271.0,
+          "max": 306.0
+        },
+        "load_share_gini": {
+          "mean": 0.11,
+          "min": 0.088,
+          "max": 0.133
+        },
+        "manager_escalations": {
+          "mean": 29.9,
+          "min": 13,
+          "max": 79
+        },
+        "overflow": {
+          "mean": 60.6,
+          "min": 47,
+          "max": 81
+        },
+        "senior_share_high_intent_pct": {
+          "mean": 29.01,
+          "min": 15.8,
+          "max": 36.9
+        },
+        "leakage_base_usd": {
+          "mean": 580000,
+          "min": 520000,
+          "max": 640000
+        }
+      }
+    },
+    "senior_first": {
+      "seeds": 10,
+      "metrics": {
+        "sla_attainment_pct": {
+          "mean": 77.82,
+          "min": 75.6,
+          "max": 79.6
+        },
+        "high_intent_sla_pct": {
+          "mean": 59.66,
+          "min": 56.6,
+          "max": 62.4
+        },
+        "median_response_business_hours": {
+          "mean": 5.24,
+          "min": 4.9,
+          "max": 6.08
+        },
+        "p90_response_wall_hours": {
+          "mean": 98.06,
+          "min": 94.24,
+          "max": 105.31
+        },
+        "expected_meetings": {
+          "mean": 308.92,
+          "min": 282.7,
+          "max": 325.8
+        },
+        "expected_meetings_no_seniority_uplift": {
+          "mean": 295.65,
+          "min": 271.5,
+          "max": 306.8
+        },
+        "load_share_gini": {
+          "mean": 0.02,
+          "min": 0.016,
+          "max": 0.032
+        },
+        "manager_escalations": {
+          "mean": 29.8,
+          "min": 13,
+          "max": 80
+        },
+        "overflow": {
+          "mean": 60.2,
+          "min": 46,
+          "max": 82
+        },
+        "senior_share_high_intent_pct": {
+          "mean": 36.85,
+          "min": 20.2,
+          "max": 47.6
+        },
+        "leakage_base_usd": {
+          "mean": 580000,
+          "min": 530000,
+          "max": 640000
+        }
+      }
+    }
+  },
+  "stressed": {
+    "seed": 42,
+    "count": 3840,
+    "policy": "weighted_fairness",
+    "summary": {
+      "leads": 3840,
+      "routed": 3348,
+      "failed": 492,
+      "existing_account": 206,
+      "account_cohesion": 217,
+      "repeat_intent": 30,
+      "overflow": 189,
+      "fallback": 976,
+      "manager_escalations": 306,
+      "suppression_fails": 195,
+      "review_fails": 128,
+      "duplicate_merges": 75,
+      "unrouted_fails": 94
+    },
+    "routed": 3348,
+    "sla_attainment_pct": 75.3,
+    "high_intent_sla_pct": 56.5,
+    "untouched_pct": 4.8,
+    "median_response_business_hours": 5.81,
+    "p90_response_business_hours": 24.14,
+    "median_response_wall_hours": 21.5,
+    "p90_response_wall_hours": 112.34,
+    "expected_meetings": 485.9,
+    "expected_meetings_no_seniority_uplift": 466.6,
+    "instant_touch_meetings": 584.9,
+    "load_share_gini": 0.044,
+    "senior_share_high_intent_pct": 31.4,
+    "manager_escalations": 306,
+    "overflow": 189,
+    "leakage": {
+      "lost_meetings_by_segment": {
+        "enterprise": 15.1,
+        "mid-market": 33.4,
+        "smb": 50.5
+      },
+      "low_usd": 530000,
+      "base_usd": 1060000,
+      "high_usd": 1900000
+    },
+    "by_segment": {
+      "enterprise": {
+        "routed": 671,
+        "sla_attainment_pct": 70.0
+      },
+      "mid-market": {
+        "routed": 1153,
+        "sla_attainment_pct": 77.6
+      },
+      "smb": {
+        "routed": 1514,
+        "sla_attainment_pct": 75.8
+      }
+    },
+    "audit_entries": 62776
+  },
+  "capacity_what_if": {
+    "+1 enterprise EMEA owner": {
+      "manager_escalations": 21,
+      "delta_manager": -4.2,
+      "delta_manager_range": [
+        -7,
+        -1
+      ],
+      "expected_meetings": 302.4,
+      "delta_meetings": -0.3,
+      "sla_attainment_pct": 77.9
+    },
+    "+1 enterprise AMER owner": {
+      "manager_escalations": 21.2,
+      "delta_manager": -4,
+      "delta_manager_range": [
+        -7,
+        -1
+      ],
+      "expected_meetings": 302.9,
+      "delta_meetings": 0.3,
+      "sla_attainment_pct": 77.8
+    },
+    "+1 enterprise APAC owner": {
+      "manager_escalations": 24.8,
+      "delta_manager": -0.4,
+      "delta_manager_range": [
+        -2,
+        0
+      ],
+      "expected_meetings": 302.6,
+      "delta_meetings": -0.1,
+      "sla_attainment_pct": 77.8
+    },
+    "+1 enterprise LATAM owner": {
+      "manager_escalations": 24,
+      "delta_manager": -1.2,
+      "delta_manager_range": [
+        -2,
+        0
+      ],
+      "expected_meetings": 302.7,
+      "delta_meetings": 0.1,
+      "sla_attainment_pct": 77.8
+    },
+    "+1 mid-market EMEA owner": {
+      "manager_escalations": 22,
+      "delta_manager": -3.2,
+      "delta_manager_range": [
+        -6,
+        0
+      ],
+      "expected_meetings": 302.5,
+      "delta_meetings": -0.1,
+      "sla_attainment_pct": 77.9
+    },
+    "+1 mid-market AMER owner": {
+      "manager_escalations": 21.6,
+      "delta_manager": -3.6,
+      "delta_manager_range": [
+        -5,
+        -1
+      ],
+      "expected_meetings": 302.7,
+      "delta_meetings": 0.0,
+      "sla_attainment_pct": 77.9
+    },
+    "+1 mid-market APAC owner": {
+      "manager_escalations": 24,
+      "delta_manager": -1.2,
+      "delta_manager_range": [
+        -3,
+        0
+      ],
+      "expected_meetings": 302.7,
+      "delta_meetings": 0.0,
+      "sla_attainment_pct": 77.9
+    },
+    "+1 mid-market LATAM owner": {
+      "manager_escalations": 24.8,
+      "delta_manager": -0.4,
+      "delta_manager_range": [
+        -2,
+        0
+      ],
+      "expected_meetings": 302.6,
+      "delta_meetings": 0.0,
+      "sla_attainment_pct": 77.8
+    }
+  },
+  "sensitivity": {
+    "decay_x0.5": {
+      "expected_meetings": 336.1,
+      "leakage_base_usd": 340000
+    },
+    "decay_x2": {
+      "expected_meetings": 274.4,
+      "leakage_base_usd": 1000000
+    }
+  }
+}

@@ -1,4 +1,8 @@
-"""Tests for the dummy inbound routing table, version 2. Dummy data only."""
+"""Tests for the synthetic inbound routing table, version 3.
+
+Curated 36-lead fixture. Scale and commercial invariants live in
+test_scale_commercial.py. Synthetic data only.
+"""
 
 import csv
 import pathlib
@@ -110,7 +114,8 @@ class TestDummyData(unittest.TestCase):
         self.assertEqual(summary["account_cohesion"], 1)
         self.assertEqual(summary["fallback"], 3)
         self.assertEqual(summary["manager_escalations"], 0)
-        self.assertEqual(summary["suppression_fails"], 4)
+        self.assertEqual(summary["suppression_fails"], 3)
+        self.assertEqual(summary["review_fails"], 1)
         self.assertEqual(summary["duplicate_merges"], 1)
         self.assertEqual(summary["unrouted_fails"], 2)
 
@@ -124,10 +129,19 @@ class TestSuppressionAndDuplicates(unittest.TestCase):
             for row in cls.router.route_all(load_leads())
         }
 
-    def test_personal_domain_fails_closed(self):
+    def test_personal_high_intent_goes_to_manual_review(self):
+        # L24 is a demo request from Gmail. Version 2 suppressed it;
+        # version 3 sends hot personal leads to manual review instead
+        # of throwing away the highest intent in the queue.
         row = self.by_id["L24"]
         self.assertEqual(row["status"], "FAIL")
-        self.assertIn("Personal email domain", row["reason"])
+        self.assertIn("Personal email with high intent", row["reason"])
+        self.assertEqual(row["queue"], "Manual review queue (dummy)")
+
+    def test_personal_low_intent_is_suppressed(self):
+        _, row = route_one(email="dummy@gmail.com", domain="gmail.com",
+                           source="newsletter")
+        self.assertEqual(row["status"], "FAIL")
         self.assertEqual(row["queue"], "Suppression queue (dummy)")
 
     def test_disposable_domain_fails_closed(self):
@@ -147,12 +161,13 @@ class TestSuppressionAndDuplicates(unittest.TestCase):
 
     def test_suppression_runs_before_existing_account_match(self):
         # Domain column claims an existing account, but the email itself
-        # is personal, so suppression wins and nothing is matched.
+        # is personal, so the personal rule wins and nothing is matched
+        # through the domain column.
         _, row = route_one(
             domain="existingco.invalid", email="dummy@gmail.com",
         )
         self.assertEqual(row["status"], "FAIL")
-        self.assertIn("Personal email domain", row["reason"])
+        self.assertIn("Personal email with high intent", row["reason"])
 
     def test_exact_duplicate_email_merges_and_fails(self):
         row = self.by_id["L23"]
@@ -319,6 +334,10 @@ class TestPoolsFallbackCapacity(unittest.TestCase):
         for pool_key, spread in fairness["pool_spread"].items():
             if pool_key == "enterprise|EMEA":
                 self.assertEqual(spread, 3)
+            elif pool_key == "mid-market|EMEA":
+                # Account cohesion keeps L22 with the first owner, so
+                # this pool carries a deliberate spread of 2.
+                self.assertEqual(spread, 2)
             else:
                 self.assertLessEqual(spread, 1, pool_key)
 
@@ -329,7 +348,7 @@ class TestPoolsFallbackCapacity(unittest.TestCase):
         row = router.route_lead(make_lead())
         self.assertEqual(row["owner"], pool[1])
         self.assertEqual(row["assignment_type"], "territory_fallback")
-        self.assertIn("at capacity", row["reason"])
+        self.assertIn("at daily capacity", row["reason"])
 
     def test_whole_pool_at_capacity_escalates_to_manager_queue(self):
         router = Router()
@@ -376,9 +395,9 @@ class TestOwnerClockSla(unittest.TestCase):
         self.assertEqual(effective_sla_hours("partner referral", "smb"), 4)
         self.assertEqual(effective_sla_hours("webinar", "mid-market"), 8)
         self.assertEqual(effective_sla_hours("webinar", "smb"), 24)
-        self.assertEqual(effective_sla_hours("content download", "smb"), 24)
-        self.assertEqual(effective_sla_hours("newsletter", "enterprise"), 2)
-        self.assertEqual(effective_sla_hours("newsletter", "smb"), 24)
+        self.assertEqual(effective_sla_hours("content download", "smb"), 48)
+        self.assertEqual(effective_sla_hours("newsletter", "enterprise"), 72)
+        self.assertEqual(effective_sla_hours("newsletter", "smb"), 72)
 
     def test_existing_account_cap_is_four_business_hours(self):
         self.assertEqual(
@@ -400,7 +419,7 @@ class TestOwnerClockSla(unittest.TestCase):
         # Saturday 10:00 UTC, owner at UTC+1, 2 business hours. The clock
         # starts Monday 09:00 local, which is 08:00 UTC, due 10:00 UTC.
         due = add_business_hours(
-            parse_submitted_at("2026-12-19T10:00:00Z"), 2, utc_offset=1
+            parse_submitted_at("2026-12-19T10:00:00Z"), 2, tz=1
         )
         self.assertEqual(
             due, datetime(2026, 12, 21, 10, 0, tzinfo=timezone.utc)
@@ -410,7 +429,7 @@ class TestOwnerClockSla(unittest.TestCase):
         # Friday 16:30 local at UTC+0 plus 2 hours: 30 minutes Friday,
         # then 90 minutes from Monday 09:00, due Monday 10:30.
         due = add_business_hours(
-            parse_submitted_at("2026-12-18T16:30:00Z"), 2, utc_offset=0
+            parse_submitted_at("2026-12-18T16:30:00Z"), 2, tz=0
         )
         self.assertEqual(
             due, datetime(2026, 12, 21, 10, 30, tzinfo=timezone.utc)
@@ -418,7 +437,7 @@ class TestOwnerClockSla(unittest.TestCase):
 
     def test_business_hours_before_opening_start_at_nine(self):
         due = add_business_hours(
-            parse_submitted_at("2026-12-14T06:00:00Z"), 1, utc_offset=0
+            parse_submitted_at("2026-12-14T06:00:00Z"), 1, tz=0
         )
         self.assertEqual(
             due, datetime(2026, 12, 14, 10, 0, tzinfo=timezone.utc)
@@ -429,7 +448,7 @@ class TestOwnerClockSla(unittest.TestCase):
         hours = business_hours_between(
             parse_submitted_at("2026-12-18T16:00:00Z"),
             parse_submitted_at("2026-12-21T10:00:00Z"),
-            utc_offset=0,
+            tz=0,
         )
         self.assertEqual(hours, 2.0)
 
@@ -437,14 +456,14 @@ class TestOwnerClockSla(unittest.TestCase):
         hours = business_hours_between(
             parse_submitted_at("2026-12-19T10:00:00Z"),
             parse_submitted_at("2026-12-20T10:00:00Z"),
-            utc_offset=0,
+            tz=0,
         )
         self.assertEqual(hours, 0.0)
         self.assertEqual(
             business_hours_between(
                 parse_submitted_at("2026-12-21T10:00:00Z"),
                 parse_submitted_at("2026-12-21T09:00:00Z"),
-                utc_offset=0,
+                tz=0,
             ),
             0.0,
         )
@@ -528,7 +547,7 @@ class TestPriorityAndEscalation(unittest.TestCase):
         for item in items:
             counts[item["state"]] = counts.get(item["state"], 0) + 1
         self.assertEqual(
-            counts, {"ON_TRACK": 2, "AT_RISK": 2, "BREACHED": 25}
+            counts, {"ON_TRACK": 6, "AT_RISK": 3, "BREACHED": 20}
         )
 
 
@@ -553,7 +572,8 @@ class TestAuditTrail(unittest.TestCase):
             entry["rule"] for entry in self.trail["audit_entries"]
             if entry["lead_id"] == "L01"
         ]
-        self.assertEqual(l01_rules[0], "suppression_invalid_email")
+        self.assertEqual(l01_rules[0], "validation")
+        self.assertEqual(l01_rules[1], "suppression_invalid_email")
         self.assertIn("duplicate_email", l01_rules)
         self.assertIn("existing_account", l01_rules)
         self.assertIn("owner_selection", l01_rules)
@@ -580,7 +600,7 @@ class TestAuditTrail(unittest.TestCase):
             )
 
     def test_audit_trail_structure(self):
-        self.assertIn("dummy", self.trail["dummy_notice"])
+        self.assertIn("synthetic", self.trail["synthetic_notice"])
         self.assertEqual(self.trail["summary"]["leads"], 36)
         self.assertEqual(
             set(self.trail["fairness_report"]["pools"].keys()),

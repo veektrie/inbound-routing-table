@@ -1,0 +1,46 @@
+{
+  "meeting_model": {
+    "base_meeting_rate_by_source": {
+      "content download": 0.05,
+      "demo request": 0.45,
+      "newsletter": 0.02,
+      "partner referral": 0.35,
+      "pricing page": 0.3,
+      "webinar": 0.12
+    },
+    "decay_per_wall_clock_hour": 0.008,
+    "seniority_meeting_uplift": {
+      "1": 0.85,
+      "2": 1.0,
+      "3": 1.15
+    }
+  },
+  "notice": "Every number in this file is an author-chosen assumption for a synthetic simulation. None of it is measured client data, a benchmark claim, or a market finding. Change a value and rerun run_scale.py to see the decision move.",
+  "pipeline_model": {
+    "high_multiplier": 1.8,
+    "low_multiplier": 0.5,
+    "pipeline_per_meeting_usd": {
+      "enterprise": 30000,
+      "mid-market": 12000,
+      "smb": 4000
+    }
+  },
+  "response_simulation": {
+    "load_penalty_per_full_capacity_day": 0.5,
+    "log_spread_sigma": 0.8,
+    "manager_queue_factor": 2.5,
+    "median_business_hours_by_priority": {
+      "high_70_plus": 0.7,
+      "medium_40_to_69": 2.5,
+      "low_under_40": 8.0
+    },
+    "overflow_factor": 1.3,
+    "seniority_speed_factor": {
+      "1": 1.35,
+      "2": 1.0,
+      "3": 0.8
+    },
+    "untouched_decay_hours": 72,
+    "untouched_share": 0.04
+  }
+}

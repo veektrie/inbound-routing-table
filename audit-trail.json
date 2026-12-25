@@ -1,14 +1,17 @@
 {
-  "dummy_notice": "All leads, companies, owners, queues and domains in this artefact are dummy. Built to test routing logic, not a client system and not real inbound volume.",
+  "synthetic_notice": "All leads, companies, owners, queues and domains in this artefact are synthetic. Built to test routing logic and commercial tradeoffs, not a client system and not real inbound volume.",
   "summary": {
     "leads": 36,
     "routed": 29,
     "failed": 7,
     "existing_account": 3,
     "account_cohesion": 1,
+    "repeat_intent": 0,
+    "overflow": 0,
     "fallback": 3,
     "manager_escalations": 0,
-    "suppression_fails": 4,
+    "suppression_fails": 3,
+    "review_fails": 1,
     "duplicate_merges": 1,
     "unrouted_fails": 2
   },
@@ -35,8 +38,8 @@
         "APAC Mid-Market Owner 2 (dummy)": 1
       },
       "mid-market|EMEA": {
-        "EMEA Mid-Market Owner 1 (dummy)": 2,
-        "EMEA Mid-Market Owner 2 (dummy)": 2
+        "EMEA Mid-Market Owner 1 (dummy)": 3,
+        "EMEA Mid-Market Owner 2 (dummy)": 1
       },
       "smb|AMER": {
         "AMER SMB Owner 1 (dummy)": 1,
@@ -57,7 +60,7 @@
       "enterprise|EMEA": 3,
       "mid-market|AMER": 1,
       "mid-market|APAC": 0,
-      "mid-market|EMEA": 0,
+      "mid-market|EMEA": 2,
       "smb|AMER": 0,
       "smb|APAC": 1,
       "smb|EMEA": 1
@@ -79,20 +82,63 @@
       "Account Owner F (dummy)": 1,
       "EMEA Enterprise Owner 1 (dummy)": 0,
       "EMEA Enterprise Owner 2 (dummy)": 3,
-      "EMEA Mid-Market Owner 1 (dummy)": 2,
-      "EMEA Mid-Market Owner 2 (dummy)": 2,
+      "EMEA Mid-Market Owner 1 (dummy)": 3,
+      "EMEA Mid-Market Owner 2 (dummy)": 1,
       "EMEA SMB Owner 1 (dummy)": 2,
       "EMEA SMB Owner 2 (dummy)": 1,
       "Manager queue (dummy)": 0
+    },
+    "max_daily_load": {
+      "AMER Enterprise Owner 1 (dummy)": 1,
+      "AMER Enterprise Owner 2 (dummy)": 1,
+      "AMER Mid-Market Owner 1 (dummy)": 1,
+      "AMER Mid-Market Owner 2 (dummy)": 1,
+      "AMER SMB Owner 1 (dummy)": 1,
+      "AMER SMB Owner 2 (dummy)": 1,
+      "APAC Enterprise Owner 1 (dummy)": 1,
+      "APAC Enterprise Owner 2 (dummy)": 1,
+      "APAC Mid-Market Owner 1 (dummy)": 1,
+      "APAC Mid-Market Owner 2 (dummy)": 1,
+      "APAC SMB Owner 1 (dummy)": 1,
+      "APAC SMB Owner 2 (dummy)": 1,
+      "Account Owner E (dummy)": 2,
+      "Account Owner F (dummy)": 1,
+      "EMEA Enterprise Owner 2 (dummy)": 2,
+      "EMEA Mid-Market Owner 1 (dummy)": 2,
+      "EMEA Mid-Market Owner 2 (dummy)": 1,
+      "EMEA SMB Owner 1 (dummy)": 1,
+      "EMEA SMB Owner 2 (dummy)": 1
+    },
+    "max_daily_utilisation": {
+      "AMER Enterprise Owner 1 (dummy)": 0.333,
+      "AMER Enterprise Owner 2 (dummy)": 0.333,
+      "AMER Mid-Market Owner 1 (dummy)": 0.25,
+      "AMER Mid-Market Owner 2 (dummy)": 0.25,
+      "AMER SMB Owner 1 (dummy)": 0.2,
+      "AMER SMB Owner 2 (dummy)": 0.2,
+      "APAC Enterprise Owner 1 (dummy)": 0.333,
+      "APAC Enterprise Owner 2 (dummy)": 0.333,
+      "APAC Mid-Market Owner 1 (dummy)": 0.25,
+      "APAC Mid-Market Owner 2 (dummy)": 0.25,
+      "APAC SMB Owner 1 (dummy)": 0.2,
+      "APAC SMB Owner 2 (dummy)": 0.2,
+      "Account Owner E (dummy)": 0.5,
+      "Account Owner F (dummy)": 0.25,
+      "EMEA Enterprise Owner 1 (dummy)": 0.0,
+      "EMEA Enterprise Owner 2 (dummy)": 0.667,
+      "EMEA Mid-Market Owner 1 (dummy)": 0.5,
+      "EMEA Mid-Market Owner 2 (dummy)": 0.25,
+      "EMEA SMB Owner 1 (dummy)": 0.2,
+      "EMEA SMB Owner 2 (dummy)": 0.2
     }
   },
   "escalation_snapshot": {
     "at_utc": "2026-12-21 09:30 UTC",
-    "assumption": "Dummy snapshot. No first touch is recorded for any routed lead, so every owner clock is still running.",
+    "assumption": "Synthetic snapshot. No first touch is recorded for any routed lead, so every owner clock is still running.",
     "counts": {
-      "ON_TRACK": 2,
-      "AT_RISK": 2,
-      "BREACHED": 25
+      "ON_TRACK": 6,
+      "AT_RISK": 3,
+      "BREACHED": 20
     },
     "items": [
       {
@@ -108,6 +154,18 @@
         "action": "Escalate to manager queue, named backup is unavailable so the manager queue owns reassignment"
       },
       {
+        "lead_id": "L07",
+        "owner": "EMEA Mid-Market Owner 1 (dummy)",
+        "backup": "EMEA Mid-Market Owner 2 (dummy)",
+        "state": "BREACHED",
+        "pct_elapsed": 1975.0,
+        "sla_hours": 2,
+        "sla_due_utc": "2026-12-14 12:00 UTC",
+        "manager_escalated": true,
+        "reassigned_to": "EMEA Mid-Market Owner 2 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup EMEA Mid-Market Owner 2 (dummy)"
+      },
+      {
         "lead_id": "L02",
         "owner": "EMEA Enterprise Owner 2 (dummy)",
         "backup": "EMEA Enterprise Owner 1 (dummy)",
@@ -118,6 +176,18 @@
         "manager_escalated": true,
         "reassigned_to": "Manager queue (dummy)",
         "action": "Escalate to manager queue, named backup is unavailable so the manager queue owns reassignment"
+      },
+      {
+        "lead_id": "L13",
+        "owner": "EMEA SMB Owner 1 (dummy)",
+        "backup": "EMEA SMB Owner 2 (dummy)",
+        "state": "AT_RISK",
+        "pct_elapsed": 78.1,
+        "sla_hours": 48,
+        "sla_due_utc": "2026-12-22 12:00 UTC",
+        "manager_escalated": false,
+        "reassigned_to": "",
+        "action": "Notify owner EMEA SMB Owner 1 (dummy) and named backup EMEA SMB Owner 2 (dummy)"
       },
       {
         "lead_id": "L03",
@@ -132,16 +202,28 @@
         "action": "Escalate to manager queue and reassign to named backup AMER Enterprise Owner 2 (dummy)"
       },
       {
-        "lead_id": "L04",
-        "owner": "AMER Enterprise Owner 2 (dummy)",
-        "backup": "AMER Enterprise Owner 1 (dummy)",
+        "lead_id": "L09",
+        "owner": "AMER Mid-Market Owner 1 (dummy)",
+        "backup": "AMER Mid-Market Owner 2 (dummy)",
         "state": "BREACHED",
-        "pct_elapsed": 1500.0,
+        "pct_elapsed": 1875.0,
         "sla_hours": 2,
-        "sla_due_utc": "2026-12-15 18:00 UTC",
+        "sla_due_utc": "2026-12-14 18:30 UTC",
         "manager_escalated": true,
-        "reassigned_to": "AMER Enterprise Owner 1 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup AMER Enterprise Owner 1 (dummy)"
+        "reassigned_to": "AMER Mid-Market Owner 2 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup AMER Mid-Market Owner 2 (dummy)"
+      },
+      {
+        "lead_id": "L15",
+        "owner": "AMER SMB Owner 1 (dummy)",
+        "backup": "AMER SMB Owner 2 (dummy)",
+        "state": "BREACHED",
+        "pct_elapsed": 1850.0,
+        "sla_hours": 2,
+        "sla_due_utc": "2026-12-14 19:00 UTC",
+        "manager_escalated": true,
+        "reassigned_to": "AMER SMB Owner 2 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup AMER SMB Owner 2 (dummy)"
       },
       {
         "lead_id": "L05",
@@ -156,30 +238,6 @@
         "action": "Escalate to manager queue and reassign to named backup APAC Enterprise Owner 2 (dummy)"
       },
       {
-        "lead_id": "L06",
-        "owner": "APAC Enterprise Owner 2 (dummy)",
-        "backup": "APAC Enterprise Owner 1 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 1500.0,
-        "sla_hours": 2,
-        "sla_due_utc": "2026-12-16 04:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "APAC Enterprise Owner 1 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup APAC Enterprise Owner 1 (dummy)"
-      },
-      {
-        "lead_id": "L07",
-        "owner": "EMEA Mid-Market Owner 1 (dummy)",
-        "backup": "EMEA Mid-Market Owner 2 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 1975.0,
-        "sla_hours": 2,
-        "sla_due_utc": "2026-12-14 12:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "EMEA Mid-Market Owner 2 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup EMEA Mid-Market Owner 2 (dummy)"
-      },
-      {
         "lead_id": "L08",
         "owner": "EMEA Mid-Market Owner 2 (dummy)",
         "backup": "EMEA Mid-Market Owner 1 (dummy)",
@@ -192,16 +250,16 @@
         "action": "Escalate to manager queue and reassign to named backup EMEA Mid-Market Owner 1 (dummy)"
       },
       {
-        "lead_id": "L09",
-        "owner": "AMER Mid-Market Owner 1 (dummy)",
-        "backup": "AMER Mid-Market Owner 2 (dummy)",
+        "lead_id": "L04",
+        "owner": "AMER Enterprise Owner 2 (dummy)",
+        "backup": "AMER Enterprise Owner 1 (dummy)",
         "state": "BREACHED",
-        "pct_elapsed": 1875.0,
+        "pct_elapsed": 1500.0,
         "sla_hours": 2,
-        "sla_due_utc": "2026-12-14 18:30 UTC",
+        "sla_due_utc": "2026-12-15 18:00 UTC",
         "manager_escalated": true,
-        "reassigned_to": "AMER Mid-Market Owner 2 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup AMER Mid-Market Owner 2 (dummy)"
+        "reassigned_to": "AMER Enterprise Owner 1 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup AMER Enterprise Owner 1 (dummy)"
       },
       {
         "lead_id": "L10",
@@ -214,6 +272,54 @@
         "manager_escalated": true,
         "reassigned_to": "AMER Mid-Market Owner 1 (dummy)",
         "action": "Escalate to manager queue and reassign to named backup AMER Mid-Market Owner 1 (dummy)"
+      },
+      {
+        "lead_id": "L14",
+        "owner": "EMEA SMB Owner 2 (dummy)",
+        "backup": "EMEA SMB Owner 1 (dummy)",
+        "state": "ON_TRACK",
+        "pct_elapsed": 35.4,
+        "sla_hours": 72,
+        "sla_due_utc": "2026-12-29 16:00 UTC",
+        "manager_escalated": false,
+        "reassigned_to": "",
+        "action": "Monitor, owner clock is inside the SLA"
+      },
+      {
+        "lead_id": "L16",
+        "owner": "AMER SMB Owner 2 (dummy)",
+        "backup": "AMER SMB Owner 1 (dummy)",
+        "state": "ON_TRACK",
+        "pct_elapsed": 54.2,
+        "sla_hours": 48,
+        "sla_due_utc": "2026-12-23 20:00 UTC",
+        "manager_escalated": false,
+        "reassigned_to": "",
+        "action": "Monitor, owner clock is inside the SLA"
+      },
+      {
+        "lead_id": "L17",
+        "owner": "APAC SMB Owner 1 (dummy)",
+        "backup": "APAC SMB Owner 2 (dummy)",
+        "state": "ON_TRACK",
+        "pct_elapsed": 42.4,
+        "sla_hours": 72,
+        "sla_due_utc": "2026-12-29 01:30 UTC",
+        "manager_escalated": false,
+        "reassigned_to": "",
+        "action": "Monitor, owner clock is inside the SLA"
+      },
+      {
+        "lead_id": "L06",
+        "owner": "APAC Enterprise Owner 2 (dummy)",
+        "backup": "APAC Enterprise Owner 1 (dummy)",
+        "state": "BREACHED",
+        "pct_elapsed": 1500.0,
+        "sla_hours": 2,
+        "sla_due_utc": "2026-12-16 04:00 UTC",
+        "manager_escalated": true,
+        "reassigned_to": "APAC Enterprise Owner 1 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup APAC Enterprise Owner 1 (dummy)"
       },
       {
         "lead_id": "L11",
@@ -231,85 +337,13 @@
         "lead_id": "L12",
         "owner": "APAC Mid-Market Owner 2 (dummy)",
         "backup": "APAC Mid-Market Owner 1 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 350.0,
-        "sla_hours": 8,
-        "sla_due_utc": "2026-12-17 04:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "APAC Mid-Market Owner 1 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup APAC Mid-Market Owner 1 (dummy)"
-      },
-      {
-        "lead_id": "L13",
-        "owner": "EMEA SMB Owner 1 (dummy)",
-        "backup": "EMEA SMB Owner 2 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 156.2,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-17 12:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "EMEA SMB Owner 2 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup EMEA SMB Owner 2 (dummy)"
-      },
-      {
-        "lead_id": "L14",
-        "owner": "EMEA SMB Owner 2 (dummy)",
-        "backup": "EMEA SMB Owner 1 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 106.2,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-18 16:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "EMEA SMB Owner 1 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup EMEA SMB Owner 1 (dummy)"
-      },
-      {
-        "lead_id": "L15",
-        "owner": "AMER SMB Owner 1 (dummy)",
-        "backup": "AMER SMB Owner 2 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 1850.0,
-        "sla_hours": 2,
-        "sla_due_utc": "2026-12-14 19:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "AMER SMB Owner 2 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup AMER SMB Owner 2 (dummy)"
-      },
-      {
-        "lead_id": "L16",
-        "owner": "AMER SMB Owner 2 (dummy)",
-        "backup": "AMER SMB Owner 1 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 108.3,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-18 20:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "AMER SMB Owner 1 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup AMER SMB Owner 1 (dummy)"
-      },
-      {
-        "lead_id": "L17",
-        "owner": "APAC SMB Owner 1 (dummy)",
-        "backup": "APAC SMB Owner 2 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 127.1,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-21 01:30 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "APAC SMB Owner 2 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup APAC SMB Owner 2 (dummy)"
-      },
-      {
-        "lead_id": "L18",
-        "owner": "APAC SMB Owner 2 (dummy)",
-        "backup": "APAC SMB Owner 1 (dummy)",
-        "state": "AT_RISK",
-        "pct_elapsed": 79.2,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-22 05:00 UTC",
+        "state": "ON_TRACK",
+        "pct_elapsed": 58.3,
+        "sla_hours": 48,
+        "sla_due_utc": "2026-12-24 04:00 UTC",
         "manager_escalated": false,
         "reassigned_to": "",
-        "action": "Notify owner APAC SMB Owner 2 (dummy) and named backup APAC SMB Owner 1 (dummy)"
+        "action": "Monitor, owner clock is inside the SLA"
       },
       {
         "lead_id": "L19",
@@ -348,6 +382,42 @@
         "action": "Escalate to manager queue and reassign to named backup Account Owner E (dummy)"
       },
       {
+        "lead_id": "L18",
+        "owner": "APAC SMB Owner 2 (dummy)",
+        "backup": "APAC SMB Owner 1 (dummy)",
+        "state": "AT_RISK",
+        "pct_elapsed": 79.2,
+        "sla_hours": 24,
+        "sla_due_utc": "2026-12-22 05:00 UTC",
+        "manager_escalated": false,
+        "reassigned_to": "",
+        "action": "Notify owner APAC SMB Owner 2 (dummy) and named backup APAC SMB Owner 1 (dummy)"
+      },
+      {
+        "lead_id": "L28",
+        "owner": "EMEA SMB Owner 1 (dummy)",
+        "backup": "EMEA SMB Owner 2 (dummy)",
+        "state": "ON_TRACK",
+        "pct_elapsed": 34.4,
+        "sla_hours": 48,
+        "sla_due_utc": "2026-12-28 09:00 UTC",
+        "manager_escalated": false,
+        "reassigned_to": "",
+        "action": "Monitor, owner clock is inside the SLA"
+      },
+      {
+        "lead_id": "L31",
+        "owner": "EMEA Mid-Market Owner 1 (dummy)",
+        "backup": "EMEA Mid-Market Owner 2 (dummy)",
+        "state": "BREACHED",
+        "pct_elapsed": 187.5,
+        "sla_hours": 8,
+        "sla_due_utc": "2026-12-18 10:30 UTC",
+        "manager_escalated": true,
+        "reassigned_to": "EMEA Mid-Market Owner 2 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup EMEA Mid-Market Owner 2 (dummy)"
+      },
+      {
         "lead_id": "L22",
         "owner": "EMEA Mid-Market Owner 1 (dummy)",
         "backup": "EMEA Mid-Market Owner 2 (dummy)",
@@ -358,18 +428,6 @@
         "manager_escalated": true,
         "reassigned_to": "EMEA Mid-Market Owner 2 (dummy)",
         "action": "Escalate to manager queue and reassign to named backup EMEA Mid-Market Owner 2 (dummy)"
-      },
-      {
-        "lead_id": "L28",
-        "owner": "EMEA SMB Owner 1 (dummy)",
-        "backup": "EMEA SMB Owner 2 (dummy)",
-        "state": "ON_TRACK",
-        "pct_elapsed": 68.8,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-22 09:00 UTC",
-        "manager_escalated": false,
-        "reassigned_to": "",
-        "action": "Monitor, owner clock is inside the SLA"
       },
       {
         "lead_id": "L29",
@@ -384,30 +442,6 @@
         "action": "Escalate to manager queue and reassign to named backup AMER Mid-Market Owner 2 (dummy)"
       },
       {
-        "lead_id": "L30",
-        "owner": "APAC Enterprise Owner 1 (dummy)",
-        "backup": "APAC Enterprise Owner 2 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 750.0,
-        "sla_hours": 2,
-        "sla_due_utc": "2026-12-18 03:00 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "APAC Enterprise Owner 2 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup APAC Enterprise Owner 2 (dummy)"
-      },
-      {
-        "lead_id": "L31",
-        "owner": "EMEA Mid-Market Owner 2 (dummy)",
-        "backup": "EMEA Mid-Market Owner 1 (dummy)",
-        "state": "BREACHED",
-        "pct_elapsed": 187.5,
-        "sla_hours": 8,
-        "sla_due_utc": "2026-12-18 10:30 UTC",
-        "manager_escalated": true,
-        "reassigned_to": "EMEA Mid-Market Owner 1 (dummy)",
-        "action": "Escalate to manager queue and reassign to named backup EMEA Mid-Market Owner 1 (dummy)"
-      },
-      {
         "lead_id": "L32",
         "owner": "AMER Enterprise Owner 1 (dummy)",
         "backup": "AMER Enterprise Owner 2 (dummy)",
@@ -420,13 +454,25 @@
         "action": "Escalate to manager queue and reassign to named backup AMER Enterprise Owner 2 (dummy)"
       },
       {
+        "lead_id": "L30",
+        "owner": "APAC Enterprise Owner 1 (dummy)",
+        "backup": "APAC Enterprise Owner 2 (dummy)",
+        "state": "BREACHED",
+        "pct_elapsed": 750.0,
+        "sla_hours": 2,
+        "sla_due_utc": "2026-12-18 03:00 UTC",
+        "manager_escalated": true,
+        "reassigned_to": "APAC Enterprise Owner 2 (dummy)",
+        "action": "Escalate to manager queue and reassign to named backup APAC Enterprise Owner 2 (dummy)"
+      },
+      {
         "lead_id": "L33",
         "owner": "APAC SMB Owner 1 (dummy)",
         "backup": "APAC SMB Owner 2 (dummy)",
         "state": "ON_TRACK",
-        "pct_elapsed": 58.3,
-        "sla_hours": 24,
-        "sla_due_utc": "2026-12-23 02:00 UTC",
+        "pct_elapsed": 19.4,
+        "sla_hours": 72,
+        "sla_due_utc": "2026-12-31 02:00 UTC",
         "manager_escalated": false,
         "reassigned_to": "",
         "action": "Monitor, owner clock is inside the SLA"
@@ -449,16 +495,16 @@
     {
       "lead_id": "L01",
       "audit_id": "AUD-35a5b9405018",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L01",
       "audit_id": "AUD-35a5b9405018",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain alphaco.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L01",
@@ -477,9 +523,23 @@
     {
       "lead_id": "L01",
       "audit_id": "AUD-35a5b9405018",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain alphaco.invalid is not personal"
+    },
+    {
+      "lead_id": "L01",
+      "audit_id": "AUD-35a5b9405018",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L01",
+      "audit_id": "AUD-35a5b9405018",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L01",
@@ -501,13 +561,6 @@
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as EMEA"
-    },
-    {
-      "lead_id": "L01",
-      "audit_id": "AUD-35a5b9405018",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region EMEA are known"
     },
     {
       "lead_id": "L01",
@@ -526,6 +579,13 @@
     {
       "lead_id": "L01",
       "audit_id": "AUD-35a5b9405018",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region EMEA are known"
+    },
+    {
+      "lead_id": "L01",
+      "audit_id": "AUD-35a5b9405018",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for enterprise plus EMEA: EMEA Enterprise Owner 1 (dummy), EMEA Enterprise Owner 2 (dummy)"
@@ -535,14 +595,14 @@
       "audit_id": "AUD-35a5b9405018",
       "rule": "owner_selection",
       "outcome": "fallback",
-      "detail": "Chose EMEA Enterprise Owner 2 (dummy) as least loaded available owner, load before assignment 0, unavailable: EMEA Enterprise Owner 1 (dummy) out of office"
+      "detail": "Chose EMEA Enterprise Owner 2 (dummy) by least weighted load share, daily load before assignment 0, unavailable: EMEA Enterprise Owner 1 (dummy) out of office"
     },
     {
       "lead_id": "L01",
       "audit_id": "AUD-35a5b9405018",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (UTC+1), due 2026-12-14 11:30 UTC"
+      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (Europe/Berlin), due 2026-12-14 11:30 UTC"
     },
     {
       "lead_id": "L01",
@@ -559,18 +619,144 @@
       "detail": "Territory rule enterprise plus EMEA, fallback to pool partner because EMEA Enterprise Owner 1 (dummy) out of office"
     },
     {
-      "lead_id": "L02",
-      "audit_id": "AUD-01ad54a5373a",
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
-      "lead_id": "L02",
-      "audit_id": "AUD-01ad54a5373a",
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain golfco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain golfco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
       "rule": "suppression_personal_domain",
       "outcome": "pass",
-      "detail": "Registrable domain bravoco.invalid is not suppressed"
+      "detail": "Registrable domain golfco.invalid is not personal"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as EMEA"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain golfco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain golfco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region EMEA are known"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus EMEA: EMEA Mid-Market Owner 1 (dummy), EMEA Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose EMEA Mid-Market Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent demo request with segment cap for mid-market gives 2 business hours on the owner clock (Europe/Berlin), due 2026-12-14 12:00 UTC"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 70"
+    },
+    {
+      "lead_id": "L07",
+      "audit_id": "AUD-ea03e7426b7d",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: mid-market plus EMEA, least weighted load share"
+    },
+    {
+      "lead_id": "L02",
+      "audit_id": "AUD-01ad54a5373a",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L02",
+      "audit_id": "AUD-01ad54a5373a",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L02",
@@ -589,9 +775,23 @@
     {
       "lead_id": "L02",
       "audit_id": "AUD-01ad54a5373a",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain bravoco.invalid is not personal"
+    },
+    {
+      "lead_id": "L02",
+      "audit_id": "AUD-01ad54a5373a",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L02",
+      "audit_id": "AUD-01ad54a5373a",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L02",
@@ -613,13 +813,6 @@
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as EMEA"
-    },
-    {
-      "lead_id": "L02",
-      "audit_id": "AUD-01ad54a5373a",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region EMEA are known"
     },
     {
       "lead_id": "L02",
@@ -638,6 +831,13 @@
     {
       "lead_id": "L02",
       "audit_id": "AUD-01ad54a5373a",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region EMEA are known"
+    },
+    {
+      "lead_id": "L02",
+      "audit_id": "AUD-01ad54a5373a",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for enterprise plus EMEA: EMEA Enterprise Owner 1 (dummy), EMEA Enterprise Owner 2 (dummy)"
@@ -647,14 +847,14 @@
       "audit_id": "AUD-01ad54a5373a",
       "rule": "owner_selection",
       "outcome": "fallback",
-      "detail": "Chose EMEA Enterprise Owner 2 (dummy) as least loaded available owner, load before assignment 1, unavailable: EMEA Enterprise Owner 1 (dummy) out of office"
+      "detail": "Chose EMEA Enterprise Owner 2 (dummy) by least weighted load share, daily load before assignment 1, unavailable: EMEA Enterprise Owner 1 (dummy) out of office"
     },
     {
       "lead_id": "L02",
       "audit_id": "AUD-01ad54a5373a",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent pricing page with segment cap for enterprise gives 2 business hours on the owner clock (UTC+1), due 2026-12-14 13:00 UTC"
+      "detail": "Intent pricing page with segment cap for enterprise gives 2 business hours on the owner clock (Europe/Berlin), due 2026-12-14 13:00 UTC"
     },
     {
       "lead_id": "L02",
@@ -671,1796 +871,1775 @@
       "detail": "Territory rule enterprise plus EMEA, fallback to pool partner because EMEA Enterprise Owner 1 (dummy) out of office"
     },
     {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain charlieco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain charlieco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain charlieco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as enterprise"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as AMER"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region AMER are known"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain charlieco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain charlieco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for enterprise plus AMER: AMER Enterprise Owner 1 (dummy), AMER Enterprise Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose AMER Enterprise Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (UTC-5), due 2026-12-14 17:00 UTC"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 80"
-    },
-    {
-      "lead_id": "L03",
-      "audit_id": "AUD-53a7f51ad60d",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: enterprise plus AMER, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain deltaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain deltaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain deltaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as enterprise"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as AMER"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region AMER are known"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain deltaco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain deltaco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for enterprise plus AMER: AMER Enterprise Owner 1 (dummy), AMER Enterprise Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose AMER Enterprise Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent partner referral with segment cap for enterprise gives 2 business hours on the owner clock (UTC-5), due 2026-12-15 18:00 UTC"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 70"
-    },
-    {
-      "lead_id": "L04",
-      "audit_id": "AUD-ed7313b8a0ec",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: enterprise plus AMER, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain echoco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain echoco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain echoco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as enterprise"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as APAC"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region APAC are known"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain echoco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain echoco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for enterprise plus APAC: APAC Enterprise Owner 1 (dummy), APAC Enterprise Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose APAC Enterprise Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (UTC+9), due 2026-12-15 03:00 UTC"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 80"
-    },
-    {
-      "lead_id": "L05",
-      "audit_id": "AUD-fb7cf5325187",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: enterprise plus APAC, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain foxtrotco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain foxtrotco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain foxtrotco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as enterprise"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as APAC"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region APAC are known"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain foxtrotco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain foxtrotco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for enterprise plus APAC: APAC Enterprise Owner 1 (dummy), APAC Enterprise Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose APAC Enterprise Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent webinar with segment cap for enterprise gives 2 business hours on the owner clock (UTC+9), due 2026-12-16 04:00 UTC"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 55"
-    },
-    {
-      "lead_id": "L06",
-      "audit_id": "AUD-3cfaaaffe820",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: enterprise plus APAC, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain golfco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain golfco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain golfco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as EMEA"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region EMEA are known"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain golfco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain golfco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus EMEA: EMEA Mid-Market Owner 1 (dummy), EMEA Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose EMEA Mid-Market Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent demo request with segment cap for mid-market gives 2 business hours on the owner clock (UTC+1), due 2026-12-14 12:00 UTC"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 70"
-    },
-    {
-      "lead_id": "L07",
-      "audit_id": "AUD-49a1a840cce2",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus EMEA, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain hotelco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain hotelco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain hotelco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as EMEA"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region EMEA are known"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain hotelco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain hotelco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus EMEA: EMEA Mid-Market Owner 1 (dummy), EMEA Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose EMEA Mid-Market Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent pricing page with segment cap for mid-market gives 4 business hours on the owner clock (UTC+1), due 2026-12-15 14:30 UTC"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 60"
-    },
-    {
-      "lead_id": "L08",
-      "audit_id": "AUD-66072ec5dfd4",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus EMEA, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain indiaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain indiaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain indiaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as AMER"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region AMER are known"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain indiaco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain indiaco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus AMER: AMER Mid-Market Owner 1 (dummy), AMER Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose AMER Mid-Market Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent demo request with segment cap for mid-market gives 2 business hours on the owner clock (UTC-5), due 2026-12-14 18:30 UTC"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 70"
-    },
-    {
-      "lead_id": "L09",
-      "audit_id": "AUD-2c607f1f5cc1",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus AMER, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain juliettco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain juliettco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain juliettco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as AMER"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region AMER are known"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain juliettco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain juliettco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus AMER: AMER Mid-Market Owner 1 (dummy), AMER Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose AMER Mid-Market Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent webinar with segment cap for mid-market gives 8 business hours on the owner clock (UTC-5), due 2026-12-16 18:00 UTC"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 45"
-    },
-    {
-      "lead_id": "L10",
-      "audit_id": "AUD-e97923a878aa",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus AMER, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain kiloco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain kiloco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain kiloco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as APAC"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region APAC are known"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain kiloco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain kiloco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus APAC: APAC Mid-Market Owner 1 (dummy), APAC Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose APAC Mid-Market Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent pricing page with segment cap for mid-market gives 4 business hours on the owner clock (UTC+9), due 2026-12-16 07:00 UTC"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 60"
-    },
-    {
-      "lead_id": "L11",
-      "audit_id": "AUD-413d07f4bacc",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus APAC, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain limaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain limaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain limaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as APAC"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region APAC are known"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain limaco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain limaco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus APAC: APAC Mid-Market Owner 1 (dummy), APAC Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose APAC Mid-Market Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent content download with segment cap for mid-market gives 8 business hours on the owner clock (UTC+9), due 2026-12-17 04:00 UTC"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 35"
-    },
-    {
-      "lead_id": "L12",
-      "audit_id": "AUD-d7f83f97cd38",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus APAC, least loaded owner in pool"
+      "lead_id": "L13",
+      "audit_id": "AUD-cc6e870bfa38",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain mikeco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain mikeco.invalid is not suppressed"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain mikeco.invalid is not suppressed"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain mikeco.invalid is not personal"
+    },
+    {
+      "lead_id": "L13",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L13",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
       "detail": "Segment provided as smb"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as EMEA"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region EMEA are known"
-    },
-    {
-      "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain mikeco.invalid is not an existing account"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain mikeco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region EMEA are known"
+    },
+    {
+      "lead_id": "L13",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for smb plus EMEA: EMEA SMB Owner 1 (dummy), EMEA SMB Owner 2 (dummy)"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose EMEA SMB Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
+      "detail": "Chose EMEA SMB Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent content download with segment cap for smb gives 24 business hours on the owner clock (UTC+1), due 2026-12-17 12:00 UTC"
+      "detail": "Intent content download with segment cap for smb gives 48 business hours on the owner clock (Europe/Berlin), due 2026-12-22 12:00 UTC"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 25"
     },
     {
       "lead_id": "L13",
-      "audit_id": "AUD-e5a8b8c6de37",
+      "audit_id": "AUD-cc6e870bfa38",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus EMEA, least loaded owner in pool"
+      "detail": "Territory rule: smb plus EMEA, least weighted load share"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain novemberco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
-      "detail": "Registrable domain novemberco.invalid is not suppressed"
+      "detail": "Registrable domain charlieco.invalid is not suppressed"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
-      "detail": "Registrable domain novemberco.invalid is not suppressed"
+      "detail": "Registrable domain charlieco.invalid is not suppressed"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain charlieco.invalid is not personal"
+    },
+    {
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
-      "detail": "Segment provided as smb"
+      "detail": "Segment provided as enterprise"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "enrichment_region",
       "outcome": "not_needed",
-      "detail": "Region provided as EMEA"
+      "detail": "Region provided as AMER"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region EMEA are known"
-    },
-    {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "existing_account",
       "outcome": "no_match",
-      "detail": "Registrable domain novemberco.invalid is not an existing account"
+      "detail": "Registrable domain charlieco.invalid is not an existing account"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "account_cohesion",
       "outcome": "no_match",
-      "detail": "Registrable domain novemberco.invalid has no earlier routed contact in this run"
+      "detail": "Registrable domain charlieco.invalid has no earlier routed contact in this run"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region AMER are known"
+    },
+    {
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "territory_pool",
       "outcome": "match",
-      "detail": "Pool for smb plus EMEA: EMEA SMB Owner 1 (dummy), EMEA SMB Owner 2 (dummy)"
+      "detail": "Pool for enterprise plus AMER: AMER Enterprise Owner 1 (dummy), AMER Enterprise Owner 2 (dummy)"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose EMEA SMB Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
+      "detail": "Chose AMER Enterprise Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent newsletter with segment cap for smb gives 24 business hours on the owner clock (UTC+1), due 2026-12-18 16:00 UTC"
+      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (America/New_York), due 2026-12-14 17:00 UTC"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "priority_score",
       "outcome": "set",
-      "detail": "Intent points plus segment points gives 15"
+      "detail": "Intent points plus segment points gives 80"
     },
     {
-      "lead_id": "L14",
-      "audit_id": "AUD-875454afc682",
+      "lead_id": "L03",
+      "audit_id": "AUD-c51d1e98db7a",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus EMEA, least loaded owner in pool"
+      "detail": "Territory rule: enterprise plus AMER, least weighted load share"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain indiaco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain indiaco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain indiaco.invalid is not personal"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as AMER"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain indiaco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain indiaco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region AMER are known"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus AMER: AMER Mid-Market Owner 1 (dummy), AMER Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose AMER Mid-Market Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent demo request with segment cap for mid-market gives 2 business hours on the owner clock (America/New_York), due 2026-12-14 18:30 UTC"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 70"
+    },
+    {
+      "lead_id": "L09",
+      "audit_id": "AUD-ffeb55820015",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: mid-market plus AMER, least weighted load share"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L15",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain oscarco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain oscarco.invalid is not suppressed"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain oscarco.invalid is not suppressed"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain oscarco.invalid is not personal"
+    },
+    {
+      "lead_id": "L15",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L15",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
       "detail": "Segment provided as smb"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as AMER"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region AMER are known"
-    },
-    {
-      "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain oscarco.invalid is not an existing account"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain oscarco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region AMER are known"
+    },
+    {
+      "lead_id": "L15",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for smb plus AMER: AMER SMB Owner 1 (dummy), AMER SMB Owner 2 (dummy)"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose AMER SMB Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
+      "detail": "Chose AMER SMB Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent demo request with segment cap for smb gives 2 business hours on the owner clock (UTC-5), due 2026-12-14 19:00 UTC"
+      "detail": "Intent demo request with segment cap for smb gives 2 business hours on the owner clock (America/New_York), due 2026-12-14 19:00 UTC"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 60"
     },
     {
       "lead_id": "L15",
-      "audit_id": "AUD-d1d889db76d6",
+      "audit_id": "AUD-0295abc719c6",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus AMER, least loaded owner in pool"
+      "detail": "Territory rule: smb plus AMER, least weighted load share"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain echoco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain echoco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain echoco.invalid is not personal"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as enterprise"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as APAC"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain echoco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain echoco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region APAC are known"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for enterprise plus APAC: APAC Enterprise Owner 1 (dummy), APAC Enterprise Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose APAC Enterprise Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (Asia/Tokyo), due 2026-12-15 03:00 UTC"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 80"
+    },
+    {
+      "lead_id": "L05",
+      "audit_id": "AUD-7a0a8f16858d",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: enterprise plus APAC, least weighted load share"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain hotelco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain hotelco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain hotelco.invalid is not personal"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as EMEA"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain hotelco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain hotelco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region EMEA are known"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus EMEA: EMEA Mid-Market Owner 1 (dummy), EMEA Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose EMEA Mid-Market Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent pricing page with segment cap for mid-market gives 4 business hours on the owner clock (Europe/Berlin), due 2026-12-15 14:30 UTC"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 60"
+    },
+    {
+      "lead_id": "L08",
+      "audit_id": "AUD-f1480ba6766c",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: mid-market plus EMEA, least weighted load share"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain deltaco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain deltaco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain deltaco.invalid is not personal"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as enterprise"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as AMER"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain deltaco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain deltaco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region AMER are known"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for enterprise plus AMER: AMER Enterprise Owner 1 (dummy), AMER Enterprise Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose AMER Enterprise Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent partner referral with segment cap for enterprise gives 2 business hours on the owner clock (America/New_York), due 2026-12-15 18:00 UTC"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 70"
+    },
+    {
+      "lead_id": "L04",
+      "audit_id": "AUD-c5b385c72d47",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: enterprise plus AMER, least weighted load share"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain juliettco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain juliettco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain juliettco.invalid is not personal"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as AMER"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain juliettco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain juliettco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region AMER are known"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus AMER: AMER Mid-Market Owner 1 (dummy), AMER Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose AMER Mid-Market Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent webinar with segment cap for mid-market gives 8 business hours on the owner clock (America/New_York), due 2026-12-16 18:00 UTC"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 45"
+    },
+    {
+      "lead_id": "L10",
+      "audit_id": "AUD-7651f7b62d1b",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: mid-market plus AMER, least weighted load share"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain novemberco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain novemberco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain novemberco.invalid is not personal"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as smb"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as EMEA"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain novemberco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain novemberco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region EMEA are known"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for smb plus EMEA: EMEA SMB Owner 1 (dummy), EMEA SMB Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose EMEA SMB Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent newsletter with segment cap for smb gives 72 business hours on the owner clock (Europe/Berlin), due 2026-12-29 16:00 UTC"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 15"
+    },
+    {
+      "lead_id": "L14",
+      "audit_id": "AUD-a7dc0db99e84",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: smb plus EMEA, least weighted load share"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L16",
+      "audit_id": "AUD-ea4181349935",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain papaco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain papaco.invalid is not suppressed"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain papaco.invalid is not suppressed"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain papaco.invalid is not personal"
+    },
+    {
+      "lead_id": "L16",
+      "audit_id": "AUD-ea4181349935",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L16",
+      "audit_id": "AUD-ea4181349935",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
       "detail": "Segment provided as smb"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as AMER"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region AMER are known"
-    },
-    {
-      "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain papaco.invalid is not an existing account"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain papaco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region AMER are known"
+    },
+    {
+      "lead_id": "L16",
+      "audit_id": "AUD-ea4181349935",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for smb plus AMER: AMER SMB Owner 1 (dummy), AMER SMB Owner 2 (dummy)"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose AMER SMB Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
+      "detail": "Chose AMER SMB Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent content download with segment cap for smb gives 24 business hours on the owner clock (UTC-5), due 2026-12-18 20:00 UTC"
+      "detail": "Intent content download with segment cap for smb gives 48 business hours on the owner clock (America/New_York), due 2026-12-23 20:00 UTC"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 25"
     },
     {
       "lead_id": "L16",
-      "audit_id": "AUD-be976491a063",
+      "audit_id": "AUD-ea4181349935",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus AMER, least loaded owner in pool"
+      "detail": "Territory rule: smb plus AMER, least weighted load share"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L17",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain quebeco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain quebeco.invalid is not suppressed"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain quebeco.invalid is not suppressed"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain quebeco.invalid is not personal"
+    },
+    {
+      "lead_id": "L17",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L17",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
       "detail": "Segment provided as smb"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as APAC"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region APAC are known"
-    },
-    {
-      "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain quebeco.invalid is not an existing account"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain quebeco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region APAC are known"
+    },
+    {
+      "lead_id": "L17",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for smb plus APAC: APAC SMB Owner 1 (dummy), APAC SMB Owner 2 (dummy)"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose APAC SMB Owner 1 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
+      "detail": "Chose APAC SMB Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent newsletter with segment cap for smb gives 24 business hours on the owner clock (UTC+9), due 2026-12-21 01:30 UTC"
+      "detail": "Intent newsletter with segment cap for smb gives 72 business hours on the owner clock (Asia/Tokyo), due 2026-12-29 01:30 UTC"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 15"
     },
     {
       "lead_id": "L17",
-      "audit_id": "AUD-f2e3ae1f1f03",
+      "audit_id": "AUD-bacaa6b895e4",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus APAC, least loaded owner in pool"
+      "detail": "Territory rule: smb plus APAC, least weighted load share"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain romeoco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
-      "detail": "Registrable domain romeoco.invalid is not suppressed"
+      "detail": "Registrable domain foxtrotco.invalid is not suppressed"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
-      "detail": "Registrable domain romeoco.invalid is not suppressed"
+      "detail": "Registrable domain foxtrotco.invalid is not suppressed"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain foxtrotco.invalid is not personal"
+    },
+    {
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
-      "detail": "Segment provided as smb"
+      "detail": "Segment provided as enterprise"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as APAC"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region APAC are known"
-    },
-    {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "existing_account",
       "outcome": "no_match",
-      "detail": "Registrable domain romeoco.invalid is not an existing account"
+      "detail": "Registrable domain foxtrotco.invalid is not an existing account"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "account_cohesion",
       "outcome": "no_match",
-      "detail": "Registrable domain romeoco.invalid has no earlier routed contact in this run"
+      "detail": "Registrable domain foxtrotco.invalid has no earlier routed contact in this run"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region APAC are known"
+    },
+    {
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "territory_pool",
       "outcome": "match",
-      "detail": "Pool for smb plus APAC: APAC SMB Owner 1 (dummy), APAC SMB Owner 2 (dummy)"
+      "detail": "Pool for enterprise plus APAC: APAC Enterprise Owner 1 (dummy), APAC Enterprise Owner 2 (dummy)"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose APAC SMB Owner 2 (dummy) as least loaded available owner, load before assignment 0, whole pool available"
+      "detail": "Chose APAC Enterprise Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent webinar with segment cap for smb gives 24 business hours on the owner clock (UTC+9), due 2026-12-22 05:00 UTC"
+      "detail": "Intent webinar with segment cap for enterprise gives 2 business hours on the owner clock (Asia/Tokyo), due 2026-12-16 04:00 UTC"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 55"
+    },
+    {
+      "lead_id": "L06",
+      "audit_id": "AUD-a51342a90a6b",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: enterprise plus APAC, least weighted load share"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain kiloco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain kiloco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain kiloco.invalid is not personal"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as APAC"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain kiloco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain kiloco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region APAC are known"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus APAC: APAC Mid-Market Owner 1 (dummy), APAC Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose APAC Mid-Market Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent pricing page with segment cap for mid-market gives 4 business hours on the owner clock (Asia/Tokyo), due 2026-12-16 07:00 UTC"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 60"
+    },
+    {
+      "lead_id": "L11",
+      "audit_id": "AUD-aa8d72782dcc",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: mid-market plus APAC, least weighted load share"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain limaco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain limaco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain limaco.invalid is not personal"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as APAC"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain limaco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain limaco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region APAC are known"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus APAC: APAC Mid-Market Owner 1 (dummy), APAC Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose APAC Mid-Market Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent content download with segment cap for mid-market gives 48 business hours on the owner clock (Asia/Tokyo), due 2026-12-24 04:00 UTC"
+    },
+    {
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 35"
     },
     {
-      "lead_id": "L18",
-      "audit_id": "AUD-6f460dfa9335",
+      "lead_id": "L12",
+      "audit_id": "AUD-e3a46173af88",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus APAC, least loaded owner in pool"
+      "detail": "Territory rule: mid-market plus APAC, least weighted load share"
+    },
+    {
+      "lead_id": "L19",
+      "audit_id": "AUD-2d8eb3b95429",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L19",
@@ -2468,13 +2647,6 @@
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L19",
-      "audit_id": "AUD-2d8eb3b95429",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain existingco.invalid is not suppressed"
     },
     {
       "lead_id": "L19",
@@ -2493,9 +2665,23 @@
     {
       "lead_id": "L19",
       "audit_id": "AUD-2d8eb3b95429",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain existingco.invalid is not personal"
+    },
+    {
+      "lead_id": "L19",
+      "audit_id": "AUD-2d8eb3b95429",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L19",
+      "audit_id": "AUD-2d8eb3b95429",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L19",
@@ -2517,13 +2703,6 @@
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as EMEA"
-    },
-    {
-      "lead_id": "L19",
-      "audit_id": "AUD-2d8eb3b95429",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region EMEA are known"
     },
     {
       "lead_id": "L19",
@@ -2537,14 +2716,14 @@
       "audit_id": "AUD-2d8eb3b95429",
       "rule": "owner_availability",
       "outcome": "pass",
-      "detail": "Account Owner E (dummy) is available, load before assignment 0 of capacity 4 (continuity assignment)"
+      "detail": "Account Owner E (dummy) is available, daily load before assignment 0 of capacity 4 (continuity assignment)"
     },
     {
       "lead_id": "L19",
       "audit_id": "AUD-2d8eb3b95429",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent webinar with segment cap for smb and existing account cap gives 4 business hours on the owner clock (UTC+1), due 2026-12-16 14:00 UTC"
+      "detail": "Intent webinar with segment cap for smb and existing account cap gives 4 business hours on the owner clock (Europe/Berlin), due 2026-12-16 14:00 UTC"
     },
     {
       "lead_id": "L19",
@@ -2563,16 +2742,16 @@
     {
       "lead_id": "L20",
       "audit_id": "AUD-9f94768e002e",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L20",
       "audit_id": "AUD-9f94768e002e",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain existingco.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L20",
@@ -2591,9 +2770,23 @@
     {
       "lead_id": "L20",
       "audit_id": "AUD-9f94768e002e",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain existingco.invalid is not personal"
+    },
+    {
+      "lead_id": "L20",
+      "audit_id": "AUD-9f94768e002e",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L20",
+      "audit_id": "AUD-9f94768e002e",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L20",
@@ -2619,13 +2812,6 @@
     {
       "lead_id": "L20",
       "audit_id": "AUD-9f94768e002e",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region AMER are known"
-    },
-    {
-      "lead_id": "L20",
-      "audit_id": "AUD-9f94768e002e",
       "rule": "existing_account",
       "outcome": "match",
       "detail": "Registrable domain existingco.invalid matches existing account owner Account Owner E (dummy)"
@@ -2635,14 +2821,14 @@
       "audit_id": "AUD-9f94768e002e",
       "rule": "owner_availability",
       "outcome": "pass",
-      "detail": "Account Owner E (dummy) is available, load before assignment 1 of capacity 4 (continuity assignment)"
+      "detail": "Account Owner E (dummy) is available, daily load before assignment 1 of capacity 4 (continuity assignment)"
     },
     {
       "lead_id": "L20",
       "audit_id": "AUD-9f94768e002e",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise and existing account cap gives 2 business hours on the owner clock (UTC+1), due 2026-12-16 16:00 UTC"
+      "detail": "Intent demo request with segment cap for enterprise and existing account cap gives 2 business hours on the owner clock (Europe/Berlin), due 2026-12-16 16:00 UTC"
     },
     {
       "lead_id": "L20",
@@ -2661,16 +2847,16 @@
     {
       "lead_id": "L21",
       "audit_id": "AUD-fb47e4894753",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L21",
       "audit_id": "AUD-fb47e4894753",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain accountco.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L21",
@@ -2689,9 +2875,23 @@
     {
       "lead_id": "L21",
       "audit_id": "AUD-fb47e4894753",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain accountco.invalid is not personal"
+    },
+    {
+      "lead_id": "L21",
+      "audit_id": "AUD-fb47e4894753",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L21",
+      "audit_id": "AUD-fb47e4894753",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L21",
@@ -2717,13 +2917,6 @@
     {
       "lead_id": "L21",
       "audit_id": "AUD-fb47e4894753",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region APAC are known"
-    },
-    {
-      "lead_id": "L21",
-      "audit_id": "AUD-fb47e4894753",
       "rule": "existing_account",
       "outcome": "match",
       "detail": "Registrable domain accountco.invalid matches existing account owner Account Owner F (dummy)"
@@ -2733,14 +2926,14 @@
       "audit_id": "AUD-fb47e4894753",
       "rule": "owner_availability",
       "outcome": "pass",
-      "detail": "Account Owner F (dummy) is available, load before assignment 0 of capacity 4 (continuity assignment)"
+      "detail": "Account Owner F (dummy) is available, daily load before assignment 0 of capacity 4 (continuity assignment)"
     },
     {
       "lead_id": "L21",
       "audit_id": "AUD-fb47e4894753",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent pricing page with segment cap for mid-market and existing account cap gives 4 business hours on the owner clock (UTC+9), due 2026-12-17 07:30 UTC"
+      "detail": "Intent pricing page with segment cap for mid-market and existing account cap gives 4 business hours on the owner clock (Asia/Tokyo), due 2026-12-17 07:30 UTC"
     },
     {
       "lead_id": "L21",
@@ -2757,18 +2950,396 @@
       "detail": "Existing account match on registrable domain beats territory rule"
     },
     {
-      "lead_id": "L22",
-      "audit_id": "AUD-c9e4c3c81020",
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
-      "lead_id": "L22",
-      "audit_id": "AUD-c9e4c3c81020",
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain romeoco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain romeoco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
       "rule": "suppression_personal_domain",
       "outcome": "pass",
-      "detail": "Registrable domain golfco.invalid is not suppressed"
+      "detail": "Registrable domain romeoco.invalid is not personal"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as smb"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as APAC"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain romeoco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain romeoco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region APAC are known"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for smb plus APAC: APAC SMB Owner 1 (dummy), APAC SMB Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose APAC SMB Owner 2 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent webinar with segment cap for smb gives 24 business hours on the owner clock (Asia/Tokyo), due 2026-12-22 05:00 UTC"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 35"
+    },
+    {
+      "lead_id": "L18",
+      "audit_id": "AUD-aeada7b32aed",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: smb plus APAC, least weighted load share"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain sierraco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain sierraco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain sierraco.invalid is not personal"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "enrichment_segment",
+      "outcome": "filled",
+      "detail": "Employee count 25 maps to smb"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as EMEA"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain sierraco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain sierraco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region EMEA are known"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for smb plus EMEA: EMEA SMB Owner 1 (dummy), EMEA SMB Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose EMEA SMB Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent content download with segment cap for smb gives 48 business hours on the owner clock (Europe/Berlin), due 2026-12-28 09:00 UTC"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 25"
+    },
+    {
+      "lead_id": "L28",
+      "audit_id": "AUD-f08658b33bb3",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: smb plus EMEA, least weighted load share"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain victorco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain victorco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain victorco.invalid is not personal"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "enrichment_segment",
+      "outcome": "not_needed",
+      "detail": "Segment provided as mid-market"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "enrichment_region",
+      "outcome": "filled",
+      "detail": "Country DE maps to EMEA"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain victorco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain victorco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region EMEA are known"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for mid-market plus EMEA: EMEA Mid-Market Owner 1 (dummy), EMEA Mid-Market Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose EMEA Mid-Market Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent webinar with segment cap for mid-market gives 8 business hours on the owner clock (Europe/Berlin), due 2026-12-18 10:30 UTC"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 45"
+    },
+    {
+      "lead_id": "L31",
+      "audit_id": "AUD-f974abffb30b",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: mid-market plus EMEA, least weighted load share"
+    },
+    {
+      "lead_id": "L22",
+      "audit_id": "AUD-c9e4c3c81020",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L22",
+      "audit_id": "AUD-c9e4c3c81020",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L22",
@@ -2787,9 +3358,23 @@
     {
       "lead_id": "L22",
       "audit_id": "AUD-c9e4c3c81020",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain golfco.invalid is not personal"
+    },
+    {
+      "lead_id": "L22",
+      "audit_id": "AUD-c9e4c3c81020",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L22",
+      "audit_id": "AUD-c9e4c3c81020",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L22",
@@ -2815,20 +3400,6 @@
     {
       "lead_id": "L22",
       "audit_id": "AUD-c9e4c3c81020",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region EMEA are known"
-    },
-    {
-      "lead_id": "L22",
-      "audit_id": "AUD-c9e4c3c81020",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain golfco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L22",
-      "audit_id": "AUD-c9e4c3c81020",
       "rule": "account_cohesion",
       "outcome": "match",
       "detail": "Registrable domain golfco.invalid was first routed on L07 to EMEA Mid-Market Owner 1 (dummy)"
@@ -2838,14 +3409,14 @@
       "audit_id": "AUD-c9e4c3c81020",
       "rule": "owner_availability",
       "outcome": "pass",
-      "detail": "EMEA Mid-Market Owner 1 (dummy) is available, load before assignment 1 of capacity 4 (continuity assignment)"
+      "detail": "EMEA Mid-Market Owner 1 (dummy) is available, daily load before assignment 1 of capacity 4 (continuity assignment)"
     },
     {
       "lead_id": "L22",
       "audit_id": "AUD-c9e4c3c81020",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent partner referral with segment cap for mid-market gives 4 business hours on the owner clock (UTC+1), due 2026-12-17 15:00 UTC"
+      "detail": "Intent partner referral with segment cap for mid-market gives 4 business hours on the owner clock (Europe/Berlin), due 2026-12-17 15:00 UTC"
     },
     {
       "lead_id": "L22",
@@ -2864,16 +3435,16 @@
     {
       "lead_id": "L23",
       "audit_id": "AUD-e4f7d8283785",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L23",
       "audit_id": "AUD-e4f7d8283785",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain alphaco.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L23",
@@ -2892,6 +3463,13 @@
     {
       "lead_id": "L23",
       "audit_id": "AUD-e4f7d8283785",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain alphaco.invalid is not personal"
+    },
+    {
+      "lead_id": "L23",
+      "audit_id": "AUD-e4f7d8283785",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
@@ -2899,9 +3477,16 @@
     {
       "lead_id": "L23",
       "audit_id": "AUD-e4f7d8283785",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L23",
+      "audit_id": "AUD-e4f7d8283785",
       "rule": "duplicate_email",
       "outcome": "fail",
-      "detail": "Email already seen on L01"
+      "detail": "Email already seen on L01 at equal or higher intent"
     },
     {
       "lead_id": "L23",
@@ -2912,24 +3497,52 @@
     },
     {
       "lead_id": "L24",
-      "audit_id": "AUD-0b98244a653c",
+      "audit_id": "AUD-d9e222268bcc",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L24",
+      "audit_id": "AUD-d9e222268bcc",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L24",
-      "audit_id": "AUD-0b98244a653c",
-      "rule": "suppression_personal_domain",
-      "outcome": "fail",
-      "detail": "Registrable domain gmail.com is suppressed"
+      "audit_id": "AUD-d9e222268bcc",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain gmail.com is not suppressed"
     },
     {
       "lead_id": "L24",
-      "audit_id": "AUD-0b98244a653c",
+      "audit_id": "AUD-d9e222268bcc",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain gmail.com is not suppressed"
+    },
+    {
+      "lead_id": "L24",
+      "audit_id": "AUD-d9e222268bcc",
+      "rule": "suppression_personal_domain",
+      "outcome": "review",
+      "detail": "Personal domain gmail.com with high intent source demo request, manual review instead of suppression"
+    },
+    {
+      "lead_id": "L24",
+      "audit_id": "AUD-d9e222268bcc",
       "rule": "decision",
       "outcome": "fail",
-      "detail": "Personal email domain, company cannot be matched"
+      "detail": "Personal email with high intent, company cannot be matched automatically"
+    },
+    {
+      "lead_id": "L25",
+      "audit_id": "AUD-e8b5d709962e",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L25",
@@ -2937,13 +3550,6 @@
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L25",
-      "audit_id": "AUD-e8b5d709962e",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain mailinator.com is not suppressed"
     },
     {
       "lead_id": "L25",
@@ -2962,16 +3568,16 @@
     {
       "lead_id": "L26",
       "audit_id": "AUD-48cbd6b00864",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L26",
       "audit_id": "AUD-48cbd6b00864",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain competitor.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L26",
@@ -2997,6 +3603,13 @@
     {
       "lead_id": "L27",
       "audit_id": "AUD-c84d43a2635c",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L27",
+      "audit_id": "AUD-c84d43a2635c",
       "rule": "suppression_invalid_email",
       "outcome": "fail",
       "detail": "Email dummy27.invalid-email is not a valid address"
@@ -3009,676 +3622,515 @@
       "detail": "Invalid email format, lead cannot be contacted or matched"
     },
     {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "suppression_invalid_email",
+      "lead_id": "L29",
+      "audit_id": "AUD-caa3a7cac8fc",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain sierraco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain sierraco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain sierraco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "enrichment_segment",
-      "outcome": "filled",
-      "detail": "Employee count 25 maps to smb"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as EMEA"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region EMEA are known"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain sierraco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain sierraco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for smb plus EMEA: EMEA SMB Owner 1 (dummy), EMEA SMB Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose EMEA SMB Owner 1 (dummy) as least loaded available owner, load before assignment 1, whole pool available"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent content download with segment cap for smb gives 24 business hours on the owner clock (UTC+1), due 2026-12-22 09:00 UTC"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 25"
-    },
-    {
-      "lead_id": "L28",
-      "audit_id": "AUD-c4885fc8ecf1",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: smb plus EMEA, least loaded owner in pool"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain tangoco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain tangoco.invalid is not suppressed"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain tangoco.invalid is not suppressed"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain tangoco.invalid is not personal"
+    },
+    {
+      "lead_id": "L29",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L29",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "enrichment_segment",
       "outcome": "filled",
       "detail": "Employee count 500 maps to mid-market"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "enrichment_region",
       "outcome": "not_needed",
       "detail": "Region provided as AMER"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region AMER are known"
-    },
-    {
-      "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain tangoco.invalid is not an existing account"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain tangoco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region AMER are known"
+    },
+    {
+      "lead_id": "L29",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for mid-market plus AMER: AMER Mid-Market Owner 1 (dummy), AMER Mid-Market Owner 2 (dummy)"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose AMER Mid-Market Owner 1 (dummy) as least loaded available owner, load before assignment 1, whole pool available"
+      "detail": "Chose AMER Mid-Market Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent pricing page with segment cap for mid-market gives 4 business hours on the owner clock (UTC-5), due 2026-12-17 21:00 UTC"
+      "detail": "Intent pricing page with segment cap for mid-market gives 4 business hours on the owner clock (America/New_York), due 2026-12-17 21:00 UTC"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 60"
     },
     {
       "lead_id": "L29",
-      "audit_id": "AUD-b1c4c9069403",
+      "audit_id": "AUD-caa3a7cac8fc",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: mid-market plus AMER, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain uniformco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain uniformco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain uniformco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "enrichment_segment",
-      "outcome": "filled",
-      "detail": "Employee count 5000 maps to enterprise"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "enrichment_region",
-      "outcome": "not_needed",
-      "detail": "Region provided as APAC"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region APAC are known"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain uniformco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain uniformco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for enterprise plus APAC: APAC Enterprise Owner 1 (dummy), APAC Enterprise Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose APAC Enterprise Owner 1 (dummy) as least loaded available owner, load before assignment 1, whole pool available"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (UTC+9), due 2026-12-18 03:00 UTC"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 80"
-    },
-    {
-      "lead_id": "L30",
-      "audit_id": "AUD-dc09f2f63d4f",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: enterprise plus APAC, least loaded owner in pool"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "suppression_invalid_email",
-      "outcome": "pass",
-      "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain victorco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "suppression_disposable_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain victorco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "suppression_competitor_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain victorco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "domain_column_match",
-      "outcome": "pass",
-      "detail": "Domain column matches the email domain"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "duplicate_email",
-      "outcome": "pass",
-      "detail": "Email has not been seen in this run"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "enrichment_segment",
-      "outcome": "not_needed",
-      "detail": "Segment provided as mid-market"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "enrichment_region",
-      "outcome": "filled",
-      "detail": "Country DE maps to EMEA"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region EMEA are known"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "existing_account",
-      "outcome": "no_match",
-      "detail": "Registrable domain victorco.invalid is not an existing account"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "account_cohesion",
-      "outcome": "no_match",
-      "detail": "Registrable domain victorco.invalid has no earlier routed contact in this run"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "territory_pool",
-      "outcome": "match",
-      "detail": "Pool for mid-market plus EMEA: EMEA Mid-Market Owner 1 (dummy), EMEA Mid-Market Owner 2 (dummy)"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "owner_selection",
-      "outcome": "pass",
-      "detail": "Chose EMEA Mid-Market Owner 2 (dummy) as least loaded available owner, load before assignment 1, whole pool available"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "sla_clock",
-      "outcome": "set",
-      "detail": "Intent webinar with segment cap for mid-market gives 8 business hours on the owner clock (UTC+1), due 2026-12-18 10:30 UTC"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "priority_score",
-      "outcome": "set",
-      "detail": "Intent points plus segment points gives 45"
-    },
-    {
-      "lead_id": "L31",
-      "audit_id": "AUD-9638243d59f4",
-      "rule": "decision",
-      "outcome": "routed",
-      "detail": "Territory rule: mid-market plus EMEA, least loaded owner in pool"
+      "detail": "Territory rule: mid-market plus AMER, least weighted load share"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L32",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain whiskeyco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain whiskeyco.invalid is not suppressed"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain whiskeyco.invalid is not suppressed"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain whiskeyco.invalid is not personal"
+    },
+    {
+      "lead_id": "L32",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L32",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
       "detail": "Segment provided as enterprise"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "enrichment_region",
       "outcome": "filled",
       "detail": "Country US maps to AMER"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region AMER are known"
-    },
-    {
-      "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain whiskeyco.invalid is not an existing account"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain whiskeyco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region AMER are known"
+    },
+    {
+      "lead_id": "L32",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for enterprise plus AMER: AMER Enterprise Owner 1 (dummy), AMER Enterprise Owner 2 (dummy)"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose AMER Enterprise Owner 1 (dummy) as least loaded available owner, load before assignment 1, whole pool available"
+      "detail": "Chose AMER Enterprise Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (UTC-5), due 2026-12-17 20:30 UTC"
+      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (America/New_York), due 2026-12-17 20:30 UTC"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 80"
     },
     {
       "lead_id": "L32",
-      "audit_id": "AUD-85e32ce9ef40",
+      "audit_id": "AUD-e51eecafaf6f",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: enterprise plus AMER, least loaded owner in pool"
+      "detail": "Territory rule: enterprise plus AMER, least weighted load share"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "suppression_invalid_email",
+      "outcome": "pass",
+      "detail": "Email format is valid"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "suppression_disposable_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain uniformco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "suppression_competitor_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain uniformco.invalid is not suppressed"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain uniformco.invalid is not personal"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "domain_column_match",
+      "outcome": "pass",
+      "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "duplicate_email",
+      "outcome": "pass",
+      "detail": "Email has not been seen in this run"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "enrichment_segment",
+      "outcome": "filled",
+      "detail": "Employee count 5000 maps to enterprise"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "enrichment_region",
+      "outcome": "not_needed",
+      "detail": "Region provided as APAC"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain uniformco.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain uniformco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region APAC are known"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "territory_pool",
+      "outcome": "match",
+      "detail": "Pool for enterprise plus APAC: APAC Enterprise Owner 1 (dummy), APAC Enterprise Owner 2 (dummy)"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "owner_selection",
+      "outcome": "pass",
+      "detail": "Chose APAC Enterprise Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "sla_clock",
+      "outcome": "set",
+      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (Asia/Tokyo), due 2026-12-18 03:00 UTC"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "priority_score",
+      "outcome": "set",
+      "detail": "Intent points plus segment points gives 80"
+    },
+    {
+      "lead_id": "L30",
+      "audit_id": "AUD-1a024f63187d",
+      "rule": "decision",
+      "outcome": "routed",
+      "detail": "Territory rule: enterprise plus APAC, least weighted load share"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
+    },
+    {
+      "lead_id": "L33",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain xrayco.invalid is not suppressed"
-    },
-    {
-      "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "suppression_disposable_domain",
       "outcome": "pass",
       "detail": "Registrable domain xrayco.invalid is not suppressed"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "suppression_competitor_domain",
       "outcome": "pass",
       "detail": "Registrable domain xrayco.invalid is not suppressed"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain xrayco.invalid is not personal"
+    },
+    {
+      "lead_id": "L33",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
+    },
+    {
+      "lead_id": "L33",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "duplicate_email",
       "outcome": "pass",
       "detail": "Email has not been seen in this run"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "enrichment_segment",
       "outcome": "not_needed",
       "detail": "Segment provided as smb"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "enrichment_region",
       "outcome": "filled",
       "detail": "Country AU maps to APAC"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment smb and region APAC are known"
-    },
-    {
-      "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain xrayco.invalid is not an existing account"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain xrayco.invalid has no earlier routed contact in this run"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment smb and region APAC are known"
+    },
+    {
+      "lead_id": "L33",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for smb plus APAC: APAC SMB Owner 1 (dummy), APAC SMB Owner 2 (dummy)"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "owner_selection",
       "outcome": "pass",
-      "detail": "Chose APAC SMB Owner 1 (dummy) as least loaded available owner, load before assignment 1, whole pool available"
+      "detail": "Chose APAC SMB Owner 1 (dummy) by least weighted load share, daily load before assignment 0, whole pool available"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent newsletter with segment cap for smb gives 24 business hours on the owner clock (UTC+9), due 2026-12-23 02:00 UTC"
+      "detail": "Intent newsletter with segment cap for smb gives 72 business hours on the owner clock (Asia/Tokyo), due 2026-12-31 02:00 UTC"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "priority_score",
       "outcome": "set",
       "detail": "Intent points plus segment points gives 15"
     },
     {
       "lead_id": "L33",
-      "audit_id": "AUD-fc255db7b1a6",
+      "audit_id": "AUD-6a3b3ad97d79",
       "rule": "decision",
       "outcome": "routed",
-      "detail": "Territory rule: smb plus APAC, least loaded owner in pool"
+      "detail": "Territory rule: smb plus APAC, least weighted load share"
+    },
+    {
+      "lead_id": "L34",
+      "audit_id": "AUD-f54f2e5280a3",
+      "rule": "validation",
+      "outcome": "pass",
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L34",
@@ -3686,13 +4138,6 @@
       "rule": "suppression_invalid_email",
       "outcome": "pass",
       "detail": "Email format is valid"
-    },
-    {
-      "lead_id": "L34",
-      "audit_id": "AUD-f54f2e5280a3",
-      "rule": "suppression_personal_domain",
-      "outcome": "pass",
-      "detail": "Registrable domain unfillable.invalid is not suppressed"
     },
     {
       "lead_id": "L34",
@@ -3711,9 +4156,23 @@
     {
       "lead_id": "L34",
       "audit_id": "AUD-f54f2e5280a3",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain unfillable.invalid is not personal"
+    },
+    {
+      "lead_id": "L34",
+      "audit_id": "AUD-f54f2e5280a3",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L34",
+      "audit_id": "AUD-f54f2e5280a3",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L34",
@@ -3739,9 +4198,23 @@
     {
       "lead_id": "L34",
       "audit_id": "AUD-f54f2e5280a3",
+      "rule": "existing_account",
+      "outcome": "no_match",
+      "detail": "Registrable domain unfillable.invalid is not an existing account"
+    },
+    {
+      "lead_id": "L34",
+      "audit_id": "AUD-f54f2e5280a3",
+      "rule": "account_cohesion",
+      "outcome": "no_match",
+      "detail": "Registrable domain unfillable.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L34",
+      "audit_id": "AUD-f54f2e5280a3",
       "rule": "missing_fields",
       "outcome": "fail",
-      "detail": "Missing segment and region after enrichment"
+      "detail": "Missing segment and region after enrichment and no continuity match"
     },
     {
       "lead_id": "L34",
@@ -3753,16 +4226,16 @@
     {
       "lead_id": "L35",
       "audit_id": "AUD-93a40a45819d",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L35",
       "audit_id": "AUD-93a40a45819d",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain zuluco.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L35",
@@ -3781,9 +4254,23 @@
     {
       "lead_id": "L35",
       "audit_id": "AUD-93a40a45819d",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain zuluco.invalid is not personal"
+    },
+    {
+      "lead_id": "L35",
+      "audit_id": "AUD-93a40a45819d",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L35",
+      "audit_id": "AUD-93a40a45819d",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L35",
@@ -3809,13 +4296,6 @@
     {
       "lead_id": "L35",
       "audit_id": "AUD-93a40a45819d",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment mid-market and region LATAM are known"
-    },
-    {
-      "lead_id": "L35",
-      "audit_id": "AUD-93a40a45819d",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain zuluco.invalid is not an existing account"
@@ -3826,6 +4306,13 @@
       "rule": "account_cohesion",
       "outcome": "no_match",
       "detail": "Registrable domain zuluco.invalid has no earlier routed contact in this run"
+    },
+    {
+      "lead_id": "L35",
+      "audit_id": "AUD-93a40a45819d",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment mid-market and region LATAM are known"
     },
     {
       "lead_id": "L35",
@@ -3844,16 +4331,16 @@
     {
       "lead_id": "L36",
       "audit_id": "AUD-c863eee277d6",
-      "rule": "suppression_invalid_email",
+      "rule": "validation",
       "outcome": "pass",
-      "detail": "Email format is valid"
+      "detail": "lead_id present and submitted_at parses"
     },
     {
       "lead_id": "L36",
       "audit_id": "AUD-c863eee277d6",
-      "rule": "suppression_personal_domain",
+      "rule": "suppression_invalid_email",
       "outcome": "pass",
-      "detail": "Registrable domain weekendco.invalid is not suppressed"
+      "detail": "Email format is valid"
     },
     {
       "lead_id": "L36",
@@ -3872,9 +4359,23 @@
     {
       "lead_id": "L36",
       "audit_id": "AUD-c863eee277d6",
+      "rule": "suppression_personal_domain",
+      "outcome": "pass",
+      "detail": "Registrable domain weekendco.invalid is not personal"
+    },
+    {
+      "lead_id": "L36",
+      "audit_id": "AUD-c863eee277d6",
       "rule": "domain_column_match",
       "outcome": "pass",
       "detail": "Domain column matches the email domain"
+    },
+    {
+      "lead_id": "L36",
+      "audit_id": "AUD-c863eee277d6",
+      "rule": "role_inbox",
+      "outcome": "pass",
+      "detail": "Not a role inbox"
     },
     {
       "lead_id": "L36",
@@ -3900,13 +4401,6 @@
     {
       "lead_id": "L36",
       "audit_id": "AUD-c863eee277d6",
-      "rule": "missing_fields",
-      "outcome": "pass",
-      "detail": "Segment enterprise and region EMEA are known"
-    },
-    {
-      "lead_id": "L36",
-      "audit_id": "AUD-c863eee277d6",
       "rule": "existing_account",
       "outcome": "no_match",
       "detail": "Registrable domain weekendco.invalid is not an existing account"
@@ -3921,6 +4415,13 @@
     {
       "lead_id": "L36",
       "audit_id": "AUD-c863eee277d6",
+      "rule": "missing_fields",
+      "outcome": "pass",
+      "detail": "Segment enterprise and region EMEA are known"
+    },
+    {
+      "lead_id": "L36",
+      "audit_id": "AUD-c863eee277d6",
       "rule": "territory_pool",
       "outcome": "match",
       "detail": "Pool for enterprise plus EMEA: EMEA Enterprise Owner 1 (dummy), EMEA Enterprise Owner 2 (dummy)"
@@ -3930,14 +4431,14 @@
       "audit_id": "AUD-c863eee277d6",
       "rule": "owner_selection",
       "outcome": "fallback",
-      "detail": "Chose EMEA Enterprise Owner 2 (dummy) as least loaded available owner, load before assignment 2, unavailable: EMEA Enterprise Owner 1 (dummy) out of office"
+      "detail": "Chose EMEA Enterprise Owner 2 (dummy) by least weighted load share, daily load before assignment 0, unavailable: EMEA Enterprise Owner 1 (dummy) out of office"
     },
     {
       "lead_id": "L36",
       "audit_id": "AUD-c863eee277d6",
       "rule": "sla_clock",
       "outcome": "set",
-      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (UTC+1), due 2026-12-21 10:00 UTC"
+      "detail": "Intent demo request with segment cap for enterprise gives 2 business hours on the owner clock (Europe/Berlin), due 2026-12-21 10:00 UTC"
     },
     {
       "lead_id": "L36",

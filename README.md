@@ -1,135 +1,274 @@
 # Inbound routing table
 
-A dummy inbound lead routing artefact in Python, version 2. All leads, companies, owners, queues and domains are dummy and labelled dummy. Built to test routing logic before writing about it. It is not a client system and it is not real inbound volume.
+Inbound leads do not die from bad strategy. They die from a missing
+owner, a duplicate task, an existing customer routed cold, a hot demo
+request merged into a newsletter record, or a pool that is full with
+nowhere for the lead to go. This repo is a tested routing table that
+handles those failure modes before they touch a CRM, plus the
+commercial layer that prices the tradeoffs: speed to lead, SLA
+attainment, capacity, fairness versus conversion, and where the next
+hire actually pays.
 
-36 dummy leads in `dummy_leads.csv` are routed by a stateful `Router` class in `router.py`. The run writes three outputs: `run-log.csv` with one row per lead, `run-log.md` with the readable log, and `audit-trail.json` with the summary, fairness report, escalation snapshot and every rule evaluation.
+All data is synthetic and labelled synthetic. Nothing here is a
+client system or client results. Generator rates and commercial
+assumptions are stated inputs (docs/DATA_CARD.md, assumptions.json),
+so the numbers below demonstrate decision logic under those inputs,
+not market findings.
 
-## The problem
+## The 30 second version
 
-Inbound routing fails in boring ways. A lead lands with no owner. Two reps work the same person. An existing account gets a cold territory assignment. A personal email gets routed as if the company were known. The named owner is on leave and the lead sits in a queue nobody watches. A demo request that arrives on Saturday gets a due time on Saturday, so it is already breached when the owner starts work on Monday.
+- 2,400 synthetic leads over 20 business days, 12 territory pools,
+  53 pool owners plus overflow and account owners, routed with a
+  written precedence order and an audit entry for every rule
+  evaluation (39,268 entries on the base run).
+- Base run: 2,098 routed, 302 failed closed with a queue, a plain
+  reason and a next step. 60 overflow assignments and 24 manager
+  queue escalations when pools filled or emptied.
+- Simulated first touch under stated assumptions: 77.6 percent SLA
+  attainment overall, 60.6 percent on demo, pricing and partner
+  leads, median response 5.17 business hours. High intent is the
+  hard clock, which is the point: blended attainment flatters a
+  queue that is slow where it matters.
+- Policy comparison across 10 seeds with paired draws: senior
+  first only beats weighted fairness while the assumed seniority
+  uplift holds. With the uplift off they tie on expected meetings
+  (295.7 versus 295.65) and fairness keeps load far more even than
+  strict round robin (load Gini 0.02 versus 0.11). Default recommendation:
+  weighted fairness.
+- Bring your own CRM export: `analyse_export.py` runs the same
+  speed-to-lead, SLA and load diagnostic on real timestamps from
+  your export, observed metrics only.
 
-Outbound reply routing does not solve any of this. Inbound needs its own table, written and tested before the first lead arrives, with a precedence order, an owner pool, a fallback, a clock that runs on the owner local business hours, and a plain failure reason for every row that cannot be routed honestly.
+```bash
+python3 router.py                                   # curated 36-lead fixture
+python3 run_scale.py                                # 2,400-lead report
+python3 analyse_export.py data/synthetic_crm_export.csv
+python3 -m unittest discover -v                     # 79 tests
+```
+
+Python 3.11 plus, standard library only.
+
+## What is in here
+
+| File | What it does |
+|---|---|
+| router.py | Routing engine: precedence, suppression, dedupe, enrichment, continuity, territory pools, daily weighted capacity, overflow, owner-clock SLA, escalation, audit trail |
+| synthetic.py | Seeded generator and scale org: 2,400 leads, 12 pools, ramp weights, absence windows, campaign bursts |
+| commercial.py | Simulated first touch, SLA and speed-to-lead metrics, expected meetings, modelled leakage with sensitivity, paired policy comparison, capacity what-if |
+| analyse_export.py | Diagnostic on a real CRM export: observed SLA, speed to lead, untouched share, owner load |
+| run_scale.py | Generates reports/scale-report.md, scale-summary.json, policy-comparison.csv |
+| assumptions.json | Every commercial assumption in one place, labelled as assumption |
+| dummy_leads.csv | Curated 36-lead edge-case fixture, readable by eye |
+| data/ | Generated synthetic leads and synthetic CRM export |
+| reports/ | Generated scale report and machine-readable summaries |
+| docs/DATA_CARD.md | Generator rates, org shape, what not to claim |
+| docs/DECISIONS.md | Decision log with the tradeoff each rule accepts |
+| test_router.py, test_scale_commercial.py | 79 tests: rules, invariants, commercial honesty properties |
 
 ## Precedence order
 
-Every lead is evaluated in this order, highest first. The first rule that decides the lead stops the rest, and every rule evaluated is written to the audit trail.
+Every lead is evaluated in this order, highest first. The first rule
+that decides the lead stops the rest, and every rule evaluated is
+written to the audit trail.
 
 | # | Rule | Result |
 |---|------|--------|
-| 1 | Suppression: invalid email format, personal domain (gmail and similar), disposable domain, competitor domain | FAIL to the suppression queue, before any matching |
-| 2 | Exact duplicate email already seen in the run | FAIL to the merge queue, merge into the first record, no second task |
-| 3 | Enrichment: missing segment filled from employee count bands (smb under 50, mid-market 50 to 999, enterprise 1000 plus), missing region filled from the country map | Filled values are labelled `enriched_employee_count` or `enriched_country` in the output. Still missing after enrichment fails closed to the unrouted queue |
-| 4 | Existing account match on registrable domain, subdomains included, so `eu.existingco.invalid` matches `existingco.invalid` | Routed to the named account owner, beats territory |
-| 5 | Account cohesion: second contact from a registrable domain already routed in this run | Routed to the first owner for that domain, not a fresh territory pick |
-| 6 | Territory pool by segment plus region | Routed to the least loaded available owner in the pool |
-| 7 | Segment plus region with no pool, for example mid-market plus LATAM | FAIL to the unrouted queue, add a territory rule, never guess an owner |
+| 1 | Validation and idempotent replay | Malformed timestamp or blank lead_id fails closed. Same lead_id and payload returns the original decision with no load change. Changed payload raises a conflict. |
+| 2 | Suppression | Invalid email, disposable domain, competitor domain fail to the suppression queue. Personal email at high intent and role inboxes go to manual review instead of the bin. |
+| 3 | Duplicate email | Normalised for plus addressing and Gmail dots. Equal or lower intent merges into the first record, no second task. Higher intent reopens to the original owner with a fresh SLA. |
+| 4 | Continuity | Existing account match on registrable domain, subdomains included, then account cohesion for a second contact. Beats territory and does not need segment or region. Owner and backup both out escalates to the manager queue. |
+| 5 | Enrichment | Missing segment from employee count bands, missing region from the country map, fills labelled by origin. Still missing fails closed for territory routing. |
+| 6 | Territory pool | Segment plus region, daily capacity weighted by ramp, absence skipped, overflow pool before manager queue. |
+| 7 | Unknown territory | Fails closed to the unrouted queue. No owner is ever guessed. |
 
-Two precedence details are deliberate. Suppression runs before existing account matching, so a personal email cannot claim an account through the domain column. The email domain is authoritative, and a domain column that disagrees with it is logged as a mismatch in the audit trail. An email is recorded as seen once suppression has passed, so a second exact copy merges into the first record even if the first copy later failed enrichment or territory.
+Three of these rules exist because version 2 got them wrong and a
+peer review caught it: hot repeat intent was merged away, existing
+accounts were blocked by missing fields, and backup cover was named
+without checking the backup was in. The decision log records each
+fix and the tradeoff it accepts.
 
-## Owner clock
+## Capacity, fairness and the conversion tradeoff
 
-The SLA is an owner clock, not a wall clock. Intent sets the hours, segment caps them, and existing accounts get a tighter cap again. The effective value is the smallest of the three that apply.
+Capacity is per owner per business day on the owner local clock,
+weighted by ramp factor, so a ramping owner at 0.5 fills at half the
+daily count of a fully ramped peer. Selection uses total weighted
+load share, because selecting on the daily count hands the first
+lead every morning to the same owner and quietly unbalances the
+month. A pool with at least half its members unavailable labels the
+assignment fallback; one absence in a pool of six is normal
+operations, not a fallback event. A whole pool unavailable spills
+to the segment overflow pool on the overflow owner clock, then to
+the manager queue, which is a routed state with a clock and a next
+step, never a silent fail.
 
-| Intent source | Intent hours |
-|---|---|
-| Demo request | 2 |
-| Pricing page | 4 |
-| Partner referral | 4 |
-| Webinar | 24 |
-| Content download | 48 |
-| Newsletter | 72 |
+Assignment policy is switchable so the tradeoff can be measured
+instead of argued about:
 
-| Cap | Business hours |
-|---|---|
-| Enterprise segment cap | 2 |
-| Mid-market segment cap | 8 |
-| SMB segment cap | 24 |
-| Existing account cap | 4 |
+- weighted_fairness: least weighted load share first.
+- round_robin: strict rotation, ignoring ramp and load.
+- senior_first: priority 70 plus goes to the most senior available
+  owner, fairness otherwise.
 
-So an enterprise newsletter lead gets 2 business hours, an SMB demo request gets 2, a mid-market webinar lead gets 8, and an existing account webinar lead from an SMB segment gets 4 instead of 24.
+The comparison runs every policy on the same leads with the same
+underlying response draws across 10 seeds, and reports mean and
+range. Senior first produces more expected meetings only while the
+assumed seniority uplift in assumptions.json holds. Switch the
+uplift off and it ties weighted fairness, which is the break-even
+a team should check in its own CRM data before adopting it. Full
+table in reports/scale-report.md.
 
-Business hours are Monday to Friday, 09:00 to 17:00 on the owner local clock. Each dummy owner carries a fixed UTC offset by region: EMEA UTC+1, AMER UTC-5, APAC UTC+9. A submission in the evening or at the weekend starts the clock at the next business opening. `add_business_hours` computes the due time and `business_hours_between` measures elapsed owner clock time, which is what the escalation check uses. Both are pure functions and are tested directly.
+## Owner clock SLA
 
-Priority score runs alongside the clock for queue ordering: intent points (demo 50, pricing and partner 40, webinar 25, content 15, newsletter 5) plus segment points (enterprise 30, mid-market 20, smb 10), plus 15 for an existing account and 10 for account cohesion, capped at 100.
+Intent sets the hours, segment caps them, existing accounts get a
+tighter cap again. The effective value is the smallest that applies.
 
-## Pools, fallback and fairness
+| Intent source | Intent hours | | Cap | Business hours |
+|---|---|---|---|---|
+| Demo request | 2 | | Enterprise | 2 |
+| Pricing page | 4 | | Mid-market | 8 |
+| Partner referral | 4 | | SMB | 24 |
+| Webinar | 24 | | Existing account | 4 |
+| Content download | 48 | | | |
+| Newsletter | 72 | | | |
 
-There are nine dummy pools, one per segment plus region pair (enterprise, mid-market and smb across EMEA, AMER and APAC), with two named owners per pool. Each owner has a capacity cap (enterprise 3, mid-market 4, smb 5 in the dummy run), a named backup (the pool partner, or the other account owner for account owners), and an out of office flag.
+Caps apply to engaged intent only. Content and newsletter leads
+keep their intent hours whatever the segment, because an enterprise
+newsletter signup on a 2 business hour clock manufactures breaches
+nobody staffed for.
 
-Assignment inside a pool is round robin by fairness, not by rotation counter: the least loaded available owner wins, and pool order breaks ties. Owners who are out of office or at capacity are skipped. An assignment made while a pool partner is unavailable is labelled `territory_fallback` with the reason named. If the whole pool is unavailable, the lead escalates to the manager queue as a routed row with assignment type `manager_escalation`, so it still has an owner, a clock and a next step instead of failing silently.
+Business hours are Monday to Friday, 09:00 to 17:00 on the owner
+local clock, in real IANA timezones with regional holidays, so DST
+shifts the UTC due time the way the owner experiences it. A weekend
+demo request starts its clock Monday at opening, not Saturday.
+Escalation states run on the same clock: ON_TRACK under 75 percent
+elapsed, AT_RISK at 75 percent or more (notify owner and backup),
+BREACHED at due time (manager queue, reassign to the named backup
+if they are in, stay with the manager queue if they are out).
 
-In the dummy run, EMEA Enterprise Owner 1 (dummy) is out of office, so all three enterprise EMEA leads fall back to the pool partner, who ends at load 3 against capacity 3. Every other pool finishes with a load spread of at most 1, which the fairness report in `audit-trail.json` and `run-log.md` shows pool by pool. Existing account and cohesion assignments bypass pool capacity by design, because splitting an account across owners is the failure being avoided, but they still count toward owner load in the fairness report. If a continuity owner is out of office, the named backup covers and the row says so.
+Priority score runs alongside the clock for queue ordering: intent
+points plus segment points, plus 15 for an existing account and 10
+for cohesion, capped at 100.
 
-## Escalation
+## Commercial layer, with the honesty rules attached
 
-`evaluate_escalations(rows, router, at)` checks every routed lead at a given instant, assuming no first touch has been recorded:
+commercial.py simulates first touch from assumptions.json: lognormal
+response around a priority median, slowed by owner load that day,
+adjusted by seniority, penalised in the manager queue, with a stated
+untouched share that stays in every denominator. Expected meetings
+decay per wall-clock hour, because the prospect experiences the
+weekend even when the SLA clock does not. Modelled leakage is
+reported low, base and high, rounded hard, with decay sensitivity:
+half decay gives $340,000 base leakage on the seed 42 run, double
+decay gives $1,000,000. Sensitivity covers the base run; policy and
+hiring rankings are not retested at other decay rates. These figures size
+the value of faster first touch under stated assumptions. They are
+not revenue anyone lost, and the report says so wherever a number
+could be screenshotted out of context.
 
-| State | Condition on the owner clock | Action |
-|---|---|---|
-| ON_TRACK | Under 75 percent of the SLA elapsed | Monitor |
-| AT_RISK | 75 percent or more elapsed, not yet due | Notify the owner and the named backup |
-| BREACHED | At or past the SLA due time | Escalate to the manager queue and reassign to the named backup, or stay with the manager queue when the backup is out of office |
+The capacity what-if ranks one extra owner per enterprise and
+mid-market pool on manager queue reduction and expected meetings.
+Across 5 seeds, enterprise EMEA and AMER buy the largest queue
+reduction (mean minus 4.2 and minus 4.0 escalations per 20 days)
+and none of the options moves expected meetings much, because
+overflow and the manager queue already catch most leads. Read it
+as queue relief per hire, not a revenue case. Capacity money
+follows the queue, not the org chart. The stressed scenario (1.6x
+volume, 1.8x absence, 3,840 leads) shows where failure surfaces
+first: 306 manager queue escalations against 24 in the base run.
 
-The generated outputs carry a dummy escalation snapshot at 2026-12-21 09:30 UTC, the Monday after the dummy submissions, on the stated assumption that nobody has touched anything. It reads 2 ON_TRACK, 2 AT_RISK and 25 BREACHED. That is the point of the snapshot: it shows what the queue looks like if first touch does not happen, including the weekend demo request sitting at exactly 75 percent elapsed on Monday morning.
+## Bring your own CRM export
 
-## Duplicate matching
-
-Three different duplicate shapes are handled three different ways, and the dummy data contains all three:
-
-1. Exact duplicate email (L23 repeats the L01 email): merge fail. No second task is created, and the reason names the first record.
-2. Duplicate account, second contact (L22 is a second person at the L07 company domain): account cohesion. The lead routes, but to the first owner, with a cohesion priority boost.
-3. Existing account domain, including a subdomain (L19 exact, L20 from `eu.existingco.invalid`): existing account precedence to the named account owner.
-
-Matching uses the registrable domain, the last two labels of the email domain. That is a dummy simplification. It does not handle public suffixes such as co.uk, and production matching would need a proper public suffix list plus CRM contact and company matching.
-
-## Audit trail
-
-Every rule evaluation is logged, in precedence order, with the outcome and a plain detail line. Each row also gets a deterministic audit ID, a hash of the lead identity and its outcome, so the same run always produces the same IDs and any output row can be traced back to its evaluations. `audit-trail.json` contains four things: the run summary, the fairness report with per pool and per owner loads, the escalation snapshot with a state, percentage elapsed, action and reassignment per routed lead, and the full audit entries list. The dummy run produces 501 audit entries across 36 leads.
-
-## Worked example, real output from the run
-
-Run result: 36 dummy leads in, 29 routed, 7 failed closed. Of the routed rows, 3 are existing account assignments, 1 is account cohesion and 3 are fallback assignments. The 7 fails are 4 suppression, 1 duplicate merge and 2 unrouted. Lines below are copied from the generated `run-log.md`.
-
-Fallback, because the pool partner is out of office:
-
-> L01 AlphaCo Demo (enterprise, EMEA, demo request, priority 80): **ROUTED** to EMEA Enterprise Owner 2 (dummy) (territory_fallback), backup EMEA Enterprise Owner 1 (dummy), SLA 2 business hours due 2026-12-14 11:30 UTC. Territory rule enterprise plus EMEA, fallback to pool partner because EMEA Enterprise Owner 1 (dummy) out of office. Next: Owner contacts within 2 business hours, log first touch. Audit AUD-35a5b9405018.
-
-Existing account match from a subdomain, highest priority in the run:
-
-> L20 ExistingCo Demo (enterprise, AMER, demo request, priority 95): **ROUTED** to Account Owner E (dummy) (existing_account), backup Account Owner F (dummy), SLA 2 business hours due 2026-12-16 16:00 UTC. Existing account match on registrable domain beats territory rule. Next: Owner contacts within 2 business hours, log first touch. Audit AUD-9f94768e002e.
-
-Account cohesion for a second contact:
-
-> L22 GolfCo Demo (mid-market, EMEA, partner referral, priority 70): **ROUTED** to EMEA Mid-Market Owner 1 (dummy) (account_cohesion), backup EMEA Mid-Market Owner 2 (dummy), SLA 4 business hours due 2026-12-17 15:00 UTC. Second contact from golfco.invalid, account cohesion keeps the first owner from L07. Next: Owner contacts within 4 business hours, log first touch. Audit AUD-c9e4c3c81020.
-
-Weekend submission, clock starts Monday morning on the owner clock:
-
-> L36 WeekendCo Demo (enterprise, EMEA, demo request, priority 80): **ROUTED** to EMEA Enterprise Owner 2 (dummy) (territory_fallback), backup EMEA Enterprise Owner 1 (dummy), SLA 2 business hours due 2026-12-21 10:00 UTC. Territory rule enterprise plus EMEA, fallback to pool partner because EMEA Enterprise Owner 1 (dummy) out of office. Next: Owner contacts within 2 business hours, log first touch. Audit AUD-c863eee277d6.
-
-Fail closed when enrichment cannot fill the gaps:
-
-> L34 Unfillable Demo ((missing), (missing), demo request, priority 50): **FAIL** to Unrouted queue (dummy). Missing segment and region after enrichment, no owner can be assigned honestly. Next: Hold in unrouted queue, enrich segment and region, then re-run. Audit AUD-f54f2e5280a3.
-
-## Run it
+The simulation shows what decisions would be worth if the
+assumptions held. The diagnostic shows what actually happened in
+your queue:
 
 ```bash
-python3 router.py                # writes run-log.csv, run-log.md, audit-trail.json
-python3 -m unittest discover -v  # 52 tests
+python3 analyse_export.py your_export.csv --out report.md
 ```
 
-Python 3 standard library only. Sample data: `dummy_leads.csv`, 36 dummy leads covering all nine pools, all six intent sources, existing accounts, cohesion, duplicates, suppression cases, enrichment fills, an unknown territory, and evening and weekend submissions.
+Expected columns: lead_id, created_at, first_touch_at, owner,
+source, segment, region, domain. Blank first_touch_at counts as
+untouched and stays in the denominator. Output is observed SLA
+attainment, median and P90 speed to lead in business and wall-clock
+hours, untouched share, no-owner count and owner load, by source
+and segment. No modelled leakage, no assumed conversion rates. The
+synthetic export in data/ demos it and cross-checks against the
+simulation.
 
-## What this proves
+## Curated fixture
 
-That an inbound routing table can be designed and tested before it touches a CRM: a written precedence order with suppression first, enrichment fills that are labelled rather than silent, existing account and cohesion rules that stop account splitting, pool fairness with capacity and out of office fallback, a manager queue for a whole pool down, owner clock SLAs in business hours, escalation states with named backup reassignment, and an audit entry for every rule evaluation. Each of those behaviours has a test that fails if the rule is removed.
+dummy_leads.csv holds 36 leads covering the curated rules:
+all nine curated pools, all six intent sources, existing accounts
+including a subdomain, cohesion, exact duplicate, personal high
+intent to review, disposable, competitor, invalid email, enrichment
+fills, unknown territory (mid-market LATAM, deliberate in the
+curated org), evening and weekend submissions. Result: 29 routed,
+7 failed closed (3 suppression, 1 manual review, 1 duplicate merge,
+2 unrouted), 3 fallback assignments from the one owner marked out
+of office. run-log.md, run-log.csv and audit-trail.json are the
+generated outputs, including the escalation snapshot at
+2026-12-21 09:30 UTC on the stated assumption that nobody has
+touched anything: 6 ON_TRACK, 3 AT_RISK, 20 BREACHED. That snapshot
+shows what the queue looks like if first touch does not happen. It
+is not a performance claim.
+
+## Tests
+
+79 tests, standard library unittest, CI on Python 3.11 to 3.13.
+Beyond rule-by-rule coverage, the invariants that matter at scale:
+every lead has exactly one outcome with an owner or a queue plus
+reason and next step; pool and overflow assignments never exceed
+the ceiling of weighted daily capacity; no assignment lands on an absent owner;
+the generator and the commercial scenario are deterministic by
+seed; replay changes no load; policy comparison is paired and
+ranged; leakage is ranged and rounded; untouched leads stay in
+denominators. Each version 3 fix has a test that fails if the rule
+is removed.
 
 ## Limits, and what production would need
 
-- All data is dummy. Owners, pools, capacities, offsets and the country map are illustrative, and the escalation snapshot assumes no first touch. Nothing here is evidence of routing at volume.
-- Owner clocks use fixed UTC offsets. Production needs real timezones with daylight saving, public holidays per owner, and leave calendars feeding the out of office flag instead of a hard coded name.
-- Duplicate and account matching is registrable domain only, inside one run. Production needs CRM matching on contact email, company domain and account, a public suffix list, merge rules that survive re-runs, and a decision on what happens when the first record was itself suppressed.
-- Enrichment here is two lookup tables, employee count bands and a country map. Production would call an enrichment provider, store the source and confidence of every filled field, and put a hold timeout on the unrouted queue so leads cannot sit forever.
-- Capacity is a simple count per run. Production needs capacity over a rolling window, weighted by priority score and open pipeline, plus a fairness check that includes existing book load.
-- Escalation is evaluated at one instant on demand. Production needs a scheduled check that fires the AT_RISK notification and the BREACHED reassignment, and records first touch so touched leads leave the escalation set.
+- All data is synthetic. Owners, pools, capacities, holidays,
+  generator rates and commercial assumptions are illustrative.
+  Nothing here is evidence of routing performance at volume.
+- Account matching is registrable domain with a small multi-label
+  suffix list, inside one run. Production needs CRM matching on
+  contact, company and account, the full public suffix list, and
+  merge rules that survive re-runs and source-system retries.
+- Enrichment is two lookup tables. Production calls a provider,
+  stores source and confidence per filled field, and puts a hold
+  timeout on the unrouted and manual review queues.
+- Capacity is a daily count weighted by ramp. Production weights
+  by priority and open pipeline over a rolling window, and feeds
+  absence from leave calendars instead of configured windows.
+- Escalation is evaluated on demand. Production schedules the
+  AT_RISK notification and BREACHED reassignment, and records
+  first touch so touched leads leave the escalation set.
+- The commercial model is only as good as assumptions.json. The
+  fix is not better guessing, it is analyse_export.py on real
+  timestamps, then calibrating the assumptions to observed
+  response and conversion.
 
-Production mapping to HubSpot: the precedence order becomes workflow enrollment criteria and if/then branches in the same sequence, suppression first. Pools map to HubSpot owner assignment with rotation inside a team, with the fallback and manager queue as explicit branches rather than defaults. Segment, region, enrichment origin, assignment type, fallback flag, priority score, SLA due and audit ID become contact and company properties written by the workflow, so every routing decision is visible on the record. The owner clock maps to a calculated SLA due property plus a task due date, and the escalation states map to workflow delays and notifications at 75 percent and at breach, reassigning to the backup owner property. The unrouted, suppression and merge queues become lists and views with a weekly audit of fail reasons. The part HubSpot workflows handle badly, business hours arithmetic across owner timezones and whole pool availability, stays in a small service or custom coded workflow action that writes the decision back, which is exactly the logic tested here.
+Production mapping to HubSpot: the precedence order becomes workflow
+enrollment criteria and if/then branches in the same sequence,
+suppression first, review queues as explicit branches rather than
+defaults. Segment, region, enrichment origin, assignment type,
+fallback flag, priority score, SLA due and audit ID become contact
+and company properties written by the workflow, so every routing
+decision is visible on the record. Pools map to owner assignment
+with rotation inside a team; weighted daily capacity, business
+hours arithmetic across owner timezones, whole-pool availability
+and repeat-intent reopening stay in a small service or custom coded
+workflow action that writes the decision back, which is exactly the
+logic tested here. The unrouted, suppression, merge and review
+queues become lists with a weekly audit of fail reasons.
+
+## What this demonstrates
+
+Decision logic and commercial judgement, tested: a written
+precedence order with suppression first and a review path for hot
+leads, repeat intent that reopens instead of merging, continuity
+that beats completeness, daily weighted capacity with overflow
+before escalation, owner-clock SLAs in real timezones, a paired
+policy comparison that names its own break-even, and a diagnostic
+that runs the same metrics on a real export. It does not
+demonstrate client results, and it does not claim to.
